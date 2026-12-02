@@ -1,0 +1,73 @@
+// Lab Hub - Prisma schema (SQLite)
+// 注意：SQLite 不支持 enum 与数组，枚举值统一使用 String 存储。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  password      String
+  role          String   @default("MEMBER") // "ADMIN" | "MEMBER"
+  identity      String   @default("硕士生") // "导师" | "博士生" | "硕士生" | "本科生" | "校友"
+  grade         String?  // 例：2024级
+  researchFocus String?
+  tokenVersion  Int      @default(0) // 修改密码时递增，使旧登录态失效
+  createdAt     DateTime @default(now())
+
+  wikis    Wiki[]
+  datasets DataRecord[]
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  isPinned  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model QuickLink {
+  id          String  @id @default(cuid())
+  title       String
+  url         String
+  description String?
+  icon        String?
+  sortOrder   Int     @default(0)
+}
+
+model Wiki {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @default("") // 仅保留字段，当前文档以文件形式存储
+  category  String   @default("SOP") // "SOP" | "INSTRUMENT" | "TIPS"
+  tags      String?  // 逗号分隔
+  filePath  String?  // /uploads/xxx.pdf
+  fileName  String?  // 原始文件名
+  fileType  String?  // 大写扩展名，如 DOCX / PPTX / ZIP
+  fileSize  Int?
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DataRecord {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("原始数据") // "原始数据" | "毕业论文" | "发表论文"
+  year        Int
+  nasPath     String
+  description String?
+  ownerName   String?
+  uploaderId  String
+  uploader    User     @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+}

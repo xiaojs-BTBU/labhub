@@ -1,0 +1,18 @@
+services:
+  labhub:
+    build: .
+    container_name: labhub
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: file:/app/data/labhub.db
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 必须配置为随机长字符串}
+      LAB_INVITE_CODE: ${LAB_INVITE_CODE:-labhub2026}
+      INIT_ADMIN_PASSWORD: ${INIT_ADMIN_PASSWORD:-admin123456}
+    volumes:
+      - ./data:/app/data
