@@ -1,8 +1,8 @@
 # Lab Hub（极简版）
 
-课题组内部平台：组内公告、工具快捷入口、SOP / 仪器手册、成果与数据台账、成员名单。
+课题组网站：对外为实验室官网（`site/` 静态多页面），对内为 Lab Hub 内部平台：组内公告、工具快捷入口、SOP / 仪器手册、成果与数据台账、成员名单。
 
-前后端打包进**单个容器**，由 Express 在 3000 端口同时提供 API 与前端静态页面；数据统一存放在 `./data`（SQLite + Wiki 文档/附件文件）。
+前后端打包进**单个容器**，由 Express 在 3000 端口同时提供官网静态页、内部平台前端与 API；数据统一存放在 `./data`（SQLite + Wiki 文档/附件文件）。
 
 ## 网站结构（官网 + 内部平台）
 
@@ -68,7 +68,7 @@ npm run dev
 首次启动会自动写入示例数据：
 
 - 管理员：`admin@lab.cn` / `INIT_ADMIN_PASSWORD`（默认 `admin123456`）
-- 3 条快捷入口、1 篇《课题组新成员入组工具指南》
+- 3 条快捷入口（不再生成示例 Wiki）
 - 注册需要填写 `LAB_INVITE_CODE`（默认 `labhub2026`）
 
 ### 本地模拟生产
@@ -86,19 +86,19 @@ npm start         # 官网 http://localhost:3000/，内部平台 /hub/
 # 上传代码到服务器后
 cd LabHub
 
-# 可选：在 .env 中覆盖 JWT_SECRET / LAB_INVITE_CODE / INIT_ADMIN_PASSWORD
+# 可选：在 .env 中覆盖 JWT_SECRET / LAB_INVITE_CODE / INIT_ADMIN_PASSWORD / NAS_DRIVE_URL
 # （docker compose 会自动读取同目录 .env）
 
 docker compose up -d --build
 ```
 
-浏览器访问 `http://<服务器公网IP>:3000/`（官网）与 `http://<服务器公网IP>:3000/hub/`（内部平台）。
+容器只监听服务器本机 `127.0.0.1:3000`，需由 Nginx 反向代理后通过域名访问：`https://labaroma.cn/`（官网）与 `https://labaroma.cn/hub/`（内部平台）。
 
 - 容器启动时会自动执行 `prisma db push` 并写入初始化数据（仅数据库为空时）。
 - 宿主机 `./data` 挂载到容器 `/app/data`，**定期备份该目录即可**（含 `labhub.db` 与 `uploads`）。
 - 升级代码：替换源码后执行 `docker compose up -d --build`，数据不受影响。
 
-阿里云安全组需放通 3000 端口（或由 Nginx 反向代理到 3000，再走 80/443）。
+阿里云安全组只需放通 80 / 443；3000 端口仅监听本机，由 Nginx 反向代理。
 
 ## 环境变量
 
@@ -115,7 +115,7 @@ docker compose up -d --build
 
 ## 功能与权限
 
-- **登录保护**：所有页面需登录，登录态为 httpOnly Cookie（JWT，7 天）；未登录自动跳转登录页，修改密码后旧登录态立即失效。
+- **登录保护**：官网公开，内部平台 `/hub/` 所有页面需登录；登录态为 httpOnly Cookie（JWT，7 天），未登录自动跳转登录页，修改密码后旧登录态立即失效。
 - **首页**：公告（管理员可发布 / 置顶 / 删除）、快捷入口（管理员维护）、最近更新 5 篇 Wiki。
 - **SOP 与手册**：分类为「实验 SOP / 仪器与试剂盒指南 / 避坑指南」。文档以文件归档，不提供在线富文本编辑；支持 PDF、Word、PPT、Excel、TXT/MD/CSV、ZIP/7Z 与图片，单文件 ≤50MB。PDF 与图片在页面内直接查看，Word 由 docx-preview 按页近似渲染，其余类型提供下载原件；HTML/SVG 等可脚本或可执行文件不允许上传。全员可新建与编辑，仅管理员或作者可删除；支持按标题 / 文件名 / 标签搜索。
 - **数据台账**：只登记群晖 NAS 路径，不传大文件；按类别 / 年份 / 关键字筛选，一键复制路径，导出带 BOM 的 CSV；仅管理员或录入者可删除。

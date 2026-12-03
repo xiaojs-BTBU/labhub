@@ -8,7 +8,7 @@
 
 - 本地目录：`d:\work\LabHub`
 - 线上地址：官网 <https://labaroma.cn/>（`www.labaroma.cn` 自动跳转），内部平台 <https://labaroma.cn/hub/>（需登录）
-- 管理员邮箱：`xiaojs@btbu.edu.cn`（密码由本人保管，未记录在本文件）
+- 管理员邮箱：`xiaojs@btbu.edu.cn`（密码由本人保管，未记录在本文件）；seed 初始化的管理员为 `admin@lab.cn`，仅在空库首次启动时创建
 
 ## 2. 技术栈与结构
 
@@ -35,7 +35,7 @@
 
 ## 4. 功能现状
 
-- 登录保护：全站需登录；JWT 存 httpOnly + SameSite=Lax Cookie（HTTPS 下 Secure），7 天；注册需邀请码（值见服务器 `.env` 的 `LAB_INVITE_CODE`）
+- 登录保护：官网公开，内部平台 `/hub/` 需登录；JWT 存 httpOnly + SameSite=Lax Cookie（HTTPS 下 Secure），7 天；注册需邀请码（值见服务器 `.env` 的 `LAB_INVITE_CODE`）
 - 首页：公告（管理员增删置顶）、快捷入口（管理员维护）、最近更新 5 篇 Wiki
 - SOP 与手册：**已改为文件归档，不提供在线富文本编辑**
   - 上传白名单：PDF、DOCX、PPT/PPTX、XLS/XLSX、TXT、MD、CSV、ZIP、7Z、PNG/JPG/JPEG/GIF/WEBP（单文件 ≤50MB，每人每日 500MB）
@@ -105,6 +105,7 @@ npx prisma generate
 
 ## 9. 变更记录（近期）
 
+- 2026-12-03：统一内部平台新地址相关文档与配置：前端登录跳转与 `BrowserRouter basename` 改由 `import.meta.env.BASE_URL` 推导；`site/404.html` 导航与静态资源改绝对路径；favicon 改为紫色主题；新增 `NAS_DRIVE_URL` 环境变量（初始化快捷入口地址）；README / DEPLOY / handsoff 同步 `/hub/` 地址并修正公网访问与登录范围说明；同日完成线上部署（备份 `/opt/labhub-backup-20261203-1352.tar.gz`）
 - 2026-12-02：与实验室官网合并。官网（多页面静态站，源码 `site/`）挂在根路径 `/`，栏目为首页、研究方向、新闻、研究成果、团队、资源、招生、联系；Lab Hub 改挂 `/hub/`（Vite `base` 与 `BrowserRouter basename` 均为 `/hub`），作为官网导航中的「内部平台」入口，仍需登录。旧地址 `/login`、`/register`、`/wiki`、`/datasets`、`/members` 301 跳转到 `/hub/` 下；未知页面返回 `site/404.html`。Dockerfile 新增 `COPY site ./site`。Lab Hub 主题色改为与官网一致的紫色，顶栏与登录页加「返回实验室官网」链接。上线后访问 `https://labaroma.cn/` 为官网，`https://labaroma.cn/hub/` 为内部平台
 - 2026-11-24：SOP 与手册放开上传类型。新增 `server/lib/uploadTypes.js` 统一白名单/内联/禁止类型；允许 PPT/PPTX、XLS/XLSX、TXT/MD/CSV、ZIP/7Z 与图片，明确拒绝 HTML/SVG/JS/EXE 等可脚本或可执行类型；文件头校验按类型扩展（docx/pptx/xlsx 查内部条目、ppt/xls 查 OLE 头、zip/7z/PDF/图片查魔数）；`/uploads` 对非内联类型强制附件下载并加 nosniff；`fileType` 改为按服务器扩展名归一化；详情页新增图片预览与「不支持预览」下载卡片
 - 2026-11-23：指南升至 v1.4，确立“两类空间”：公共区 `lab` 只放整理好的成品，学生默认只读、仅本人提交目录可写；个人区 `home` 为日常工作区（草稿、中间文件），本人读写、互不可见，由学生自行通过 SMB（H:）或 Synology Drive 同步。第四章改为双盘符 L:=lab、H:=home，附录 A/B 与前后口径同步；文献汇总简化为直接写入 `06_Literature`：取消 Lab_ 集合前缀，学生个人库全部文献按 Zotero 顶层集合名建项目、按学生分文件夹，未归类进 `_Unfiled`，清单放 `06_Literature/manifest.csv`；旧版 v1.3 已删除
