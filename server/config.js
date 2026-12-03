@@ -14,8 +14,11 @@ export const DATA_DIR = path.resolve(ROOT, process.env.DATA_DIR || 'data');
 /** Wiki 图片目录 */
 export const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || path.join(DATA_DIR, 'uploads'));
 
-/** 前端构建产物 */
+/** 内部平台前端构建产物（挂载在 /hub） */
 export const CLIENT_DIST = path.join(ROOT, 'client', 'dist');
+
+/** 实验室官网静态页面（挂载在网站根路径 /） */
+export const SITE_DIR = path.join(ROOT, 'site');
 
 const DEV_SECRET = 'labhub-dev-secret-change-me';
 

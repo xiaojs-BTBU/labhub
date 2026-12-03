@@ -21,7 +21,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
           </span>
           <div>
             <p className="text-base font-semibold tracking-tight">Lab Hub</p>
-            <p className="text-xs text-slate-400">课题组内部协作平台</p>
+            <p className="text-xs text-slate-400">芳香与健康实验室 · 内部平台</p>
           </div>
         </div>
 
@@ -67,6 +67,9 @@ export default function AuthShell({ title, subtitle, children, footer }) {
           {footer && <div className="mt-6 text-center text-xs text-slate-500">{footer}</div>}
 
           <p className="mt-10 text-center text-[11px] text-slate-400">Lab Hub · 课题组内部资料</p>
+          <p className="mt-3 text-center text-xs">
+            <a href="/" className="text-slate-500 hover:text-slate-900">← 返回芳香与健康实验室官网</a>
+          </p>
         </div>
       </main>
     </div>

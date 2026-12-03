@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芳香与健康实验室 · 北京工商大学</title>
+<meta name="description" content="北京工商大学芳香与健康实验室，负责人吴华副教授。研究方向：芳香物质与机体屏障保护、芳香物质对情绪的影响与脑电评价、功能型复方精油调香、基于精油组分数据库的智能调香。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233B3570'/%3E%3Cpath d='M16 26V12M16 21c-3-1-5-3-5-6 3 0 5 2 5 6zM16 17c3-1 5-3 5-6-3 0-5 2-5 6z' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.loli.net">
+<link rel="preconnect" href="https://gstatic.loli.net" crossorigin>
+<link href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<script>(function(){var l='zh';try{var q=new URLSearchParams(location.search).get('lang');var hm=/lang=(en|zh)/.exec(location.hash);l=q||(hm&&hm[1])||localStorage.getItem('lab-lang')||'zh';}catch(e){var hm2=/lang=(en|zh)/.exec(location.hash);if(hm2)l=hm2[1];}
+window.EN=(l==='en');window.T=function(z,e){return window.EN?e:z;};document.documentElement.lang=window.EN?'en':'zh-CN';
+if(window.EN){document.title='Aroma and Health Laboratory | Beijing Technology and Business University';}})();</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="research" data-tz="研究方向" data-te="Research" class="sub">
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="index.html" class="brand"><i><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M16 29V12"/><path d="M16 22c-4-1-6-4-6-8 4 0 6 3 6 8z"/><path d="M16 18c4-1 6-4 6-8-4 0-6 3-6 8z"/></svg></i><span class="lz">芳香与健康实验室</span><span class="le">Aroma and Health Lab</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <ul id="navList">
+    <li><a href="index.html" data-p="home"><span class="lz">首页</span><span class="le">Home</span></a></li>
+    <li><a href="research.html" data-p="research"><span class="lz">研究方向</span><span class="le">Research</span></a></li>
+    <li><a href="news.html" data-p="news"><span class="lz">新闻</span><span class="le">News</span></a></li>
+    <li><a href="publications.html" data-p="publications"><span class="lz">研究成果</span><span class="le">Publications</span></a></li>
+    <li><a href="team.html" data-p="team"><span class="lz">团队</span><span class="le">People</span></a></li>
+    <li><a href="facilities.html" data-p="facilities"><span class="lz">资源</span><span class="le">Facilities</span></a></li>
+    <li><a href="join.html" data-p="join"><span class="lz">招生</span><span class="le">Join us</span></a></li>
+    <li><a href="contact.html" data-p="contact"><span class="lz">联系</span><span class="le">Contact</span></a></li>
+    <li><a href="hub/" class="nav-hub" data-p="hub" title="仅限实验室成员登录使用"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lz">内部平台</span><span class="le">Lab Hub</span></a></li>
+  </ul>
+  <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language"><span class="lz">EN</span><span class="le">CN</span></button>
+</nav>
+
+<main id="top">
+<div id="directions">
+<section class="story" id="research">
+  <div class="story-sticky">
+    <div class="wrap" style="display:flex;flex-direction:column;height:100%">
+      <div class="story-head">
+        <div><span class="sub-kicker"><span class="lz">研究方向 · 概览</span><span class="le">Research · Overview</span></span><h2><span class="lz">研究方向</span><span class="le">Research</span></h2></div>
+        <div class="seg" role="tablist" id="seg"><span class="thumb" id="segThumb"></span>
+          <button role="tab" aria-selected="true"><span class="lz">屏障保护</span><span class="le">Barrier protection</span></button><button role="tab"><span class="lz">情绪与脑电</span><span class="le">Mood and EEG</span></button><button role="tab"><span class="lz">复方调香</span><span class="le">Blended oils</span></button><button role="tab"><span class="lz">智能调香</span><span class="le">Data-driven design</span></button>
+        </div>
+      </div>
+      <div class="story-body">
+        <div class="stage">
+          <canvas id="storyCanvas" aria-hidden="true"></canvas>
+          <div class="stage-bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <div class="stage-cap" id="stageCap"></div>
+        </div>
+        <div class="steps-text">
+          <article class="st on">
+            <span class="kind exp"><span class="lz">方向一 · 实验</span><span class="le">Direction 1 · Experimental</span></span>
+            <h3><span class="lz">芳香物质与机体屏障保护</span><span class="le">Aroma compounds and barrier protection</span></h3>
+            <div class="en"><span class="lz">Aroma compounds and barrier protection</span><span class="le">Skin, gut and oral mucosal barriers</span></div>
+            <p><span class="lz">研究精油及其主要芳香成分对<mark class="hl">皮肤、肠道和口腔黏膜屏障</mark>的保护作用。实验模型包括 HaCaT 角质形成细胞、RAW264.7 巨噬细胞和 DSS 诱导的结肠炎小鼠，评价指标为抗炎、抗氧化和抗菌活性；机制研究涉及 NF-κB 等信号通路和（异位）嗅觉受体。已研究的精油包括太空蓝薰衣草、平阴玫瑰、牛至和丁香等。</span><span class="le">We study how essential oils and their main aroma compounds protect the <mark class="hl">skin, intestinal and oral mucosal barriers</mark>. Models include HaCaT keratinocytes, RAW264.7 macrophages and mice with DSS-induced colitis, and we measure anti-inflammatory, antioxidant and antibacterial activity. Mechanistic work covers NF-κB and related signalling pathways and (ectopic) olfactory receptors. Oils studied so far include 'Taikong Blue' lavender, Pingyin rose, oregano and clove.</span></p>
+            <ul class="chips"><li><span class="lz">皮肤屏障</span><span class="le">Skin barrier</span></li><li><span class="lz">肠道屏障</span><span class="le">Gut barrier</span></li><li><span class="lz">口腔抗菌</span><span class="le">Oral antibacterial</span></li><li><span class="lz">异位嗅觉受体</span><span class="le">Ectopic olfactory receptors</span></li></ul>
+            <a href="#scale" class="btn btn-soft go"><span class="lz">分子模拟示例</span><span class="le">Simulation example</span></a>
+          </article>
+          <article class="st">
+            <span class="kind exp"><span class="lz">方向二 · 实验</span><span class="le">Direction 2 · Experimental</span></span>
+            <h3><span class="lz">芳香物质对情绪的影响与评价</span><span class="le">Aroma compounds and mood</span></h3>
+            <div class="en"><span class="lz">Aroma, emotion and EEG-based evaluation</span><span class="le">Subjective scales and EEG-based evaluation</span></div>
+            <p><span class="lz">研究芳香物质对情绪、压力和睡眠的影响，建立主观与客观相结合的评价方法：主观指标包括情绪量表和嗅觉感官评价，客观指标以<mark class="hl">脑电（EEG）</mark>为主。实验室还在皮质醇诱导的应激损伤模型中研究薰衣草等精油的保护作用，并用网络药理学分析其在神经和精神疾病中的潜在靶点。</span><span class="le">We study how aroma compounds affect mood, stress and sleep, and are developing an evaluation method that combines subjective and objective measures: mood scales and sensory evaluation on one side, <mark class="hl">EEG</mark> on the other. We also study the protective effect of lavender and other oils in a cortisol-induced stress model, and use network pharmacology to identify possible targets in neurological and psychiatric disorders.</span></p>
+            <ul class="chips"><li>EEG</li><li><span class="lz">情绪量表</span><span class="le">Mood scales</span></li><li><span class="lz">应激与睡眠</span><span class="le">Stress and sleep</span></li><li><span class="lz">网络药理学</span><span class="le">Network pharmacology</span></li></ul>
+            <a href="publications.html" class="btn btn-soft go"><span class="lz">相关论文</span><span class="le">Related publications</span></a>
+          </article>
+          <article class="st">
+            <span class="kind exp"><span class="lz">方向三 · 实验</span><span class="le">Direction 3 · Experimental</span></span>
+            <h3><span class="lz">功能型复方精油调香与构效研究</span><span class="le">Functional essential-oil blends</span></h3>
+            <div class="en"><span class="lz">Functional blended essential oils</span><span class="le">Representational and interpretive blends</span></div>
+            <p><span class="lz">设计具有特定功能的复方精油，包括还原植物或花香真实气味的写实调香，以及表达意境的写意调香。研究中用 GC-MS 分析单方和复方精油的成分，比较配伍前后的功效变化，例如丁香与肉桂精油联用对变异链球菌的<mark class="hl">协同抑制</mark>，以及香茅精油对肉桂精油刺激性的降低作用，再从成分组成解释这些差异。</span><span class="le">We design essential-oil blends for specific functions, both representational blends that reproduce a plant or flower scent and interpretive blends built around a mood or setting. GC-MS is used to analyse single oils and blends, and we compare activity before and after blending. Examples include the <mark class="hl">synergistic effect</mark> of clove and cinnamon oils against <i>Streptococcus mutans</i>, and lemongrass oils that reduce the irritancy of cinnamon oil. Differences in activity are then related to composition.</span></p>
+            <ul class="chips"><li><span class="lz">写实调香</span><span class="le">Representational blends</span></li><li><span class="lz">写意调香</span><span class="le">Interpretive blends</span></li><li><span class="lz">协同与降刺激</span><span class="le">Synergy and irritancy</span></li><li><span class="lz">GC-MS 成分分析</span><span class="le">GC-MS analysis</span></li></ul>
+            <a href="#card-gc" class="btn btn-soft go"><span class="lz">色谱图与主成分</span><span class="le">Chromatogram and main components</span></a>
+          </article>
+          <article class="st">
+            <span class="kind comp"><span class="lz">方向四 · 计算</span><span class="le">Direction 4 · Computational</span></span>
+            <h3><span class="lz">基于精油组分数据库的智能调香</span><span class="le">Database-driven fragrance design</span></h3>
+            <div class="en"><span class="lz">Database-driven intelligent perfumery</span><span class="le">Machine learning and molecular simulation</span></div>
+            <p><span class="lz">收集精油及其单体成分的化学组成、香气描述和生物活性数据，建立<mark class="hl">精油组分数据库</mark>。在此基础上用机器学习预测分子的香气属性和功效，用分子对接和分子动力学模拟分析成分与受体的相互作用，并计划将脑电等评价数据纳入模型，为复方精油的配方设计提供参考。</span><span class="le">We are compiling the chemical composition, odour descriptors and bioactivity of essential oils and their constituents into an <mark class="hl">essential-oil composition database</mark>. Machine-learning models trained on these data predict the odour attributes and activities of molecules, while docking and molecular dynamics simulations describe how components interact with receptors. We plan to add EEG and other evaluation data to the models so that they can support the design of new blends.</span></p>
+            <ul class="chips"><li><span class="lz">组分数据库</span><span class="le">Composition database</span></li><li><span class="lz">机器学习</span><span class="le">Machine learning</span></li><li><span class="lz">分子模拟</span><span class="le">Molecular simulation</span></li><li><span class="lz">配方设计</span><span class="le">Formulation design</span></li></ul>
+            <a href="#card-ml" class="btn btn-soft go"><span class="lz">模型示意图</span><span class="le">Model schematic</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demos" id="demos">
+  <div class="wrap">
+    <div class="sec-top rise">
+      <span class="sub-kicker"><span class="lz">研究方向 · 方法</span><span class="le">Research · Methods</span></span>
+      <h2 class="sec-title"><span class="lz">成分分析与预测模型</span><span class="le">Composition analysis and prediction</span></h2>
+      <p class="sec-sub"><span class="lz">复方精油研究首先需要确定每种精油的成分和含量（方向三），这些数据也是训练预测模型的基础（方向四）。下面给出常见精油的主成分、示意 GC-MS 色谱图、典型分子结构和预测模型示意图。</span><span class="le">Work on blends starts with knowing which components each oil contains and in what amounts (Direction 3). The same data are used to train prediction models (Direction 4). The panels below show the main components of common oils, a schematic GC-MS chromatogram, typical molecular structures and a schematic prediction model.</span></p>
+    </div>
+    <div class="bento">
+      <article class="card c7 rise" id="card-gc" data-scale>
+        <span class="tag kind exp"><span class="lz">精油化学</span><span class="le">Essential-oil chemistry</span></span>
+        <h3><span class="lz">GC-MS 总离子流图</span><span class="le">GC-MS total ion chromatogram</span></h3>
+        <p class="desc"><span class="lz">移动鼠标或手指读取保留时间和对应色谱峰；点击带下划线的成分可查看分子结构。</span><span class="le">Move the pointer across the trace to read retention times and peaks. Click an underlined component to see its structure.</span></p>
+        <div class="gc-wrap"><svg id="gcSvg" viewBox="0 0 600 270" role="img" aria-label="GC-MS"></svg></div>
+        <div class="gc-read" id="gcRead"><span class="pill"><span class="lz">保留时间 -- min</span><span class="le">Retention time -- min</span></span></div>
+        <p class="note"><span class="lz">薰衣草精油示意谱图。峰的顺序参照非极性色谱柱，峰高和保留时间不是实测数据。</span><span class="le">Schematic chromatogram of lavender oil. Peak order follows a non-polar column; peak heights and retention times are not measured data.</span></p>
+      </article>
+      <article class="card c5 tint rise" id="card-plant" data-scale>
+        <span class="tag kind exp"><span class="lz">芳香植物</span><span class="le">Aromatic plants</span></span>
+        <h3><span class="lz">主成分含量</span><span class="le">Main components</span></h3>
+        <p class="desc"><span class="lz">四种常见精油的主要成分及含量范围。</span><span class="le">Main components of four common oils and their typical content ranges.</span></p>
+        <div class="plant-seg" id="plantSeg" role="tablist"></div>
+        <div class="plant-name" id="plantName"></div>
+        <ul class="bars" id="bars"></ul>
+        <p class="note"><span class="lz">文献报道的大致含量范围（%），随品种、产地和提取工艺变化较大。</span><span class="le">Approximate ranges (%) reported in the literature; actual values vary with cultivar, origin and extraction method.</span></p>
+      </article>
+      <article class="card c7 rise" id="card-mol" data-scale>
+        <span class="tag kind exp"><span class="lz">典型成分</span><span class="le">Typical components</span></span>
+        <h3><span class="lz">分子结构</span><span class="le">Molecular structures</span></h3>
+        <div class="mol-seg" id="molSeg" role="tablist"></div>
+        <div class="mol-grid">
+          <div class="mol-box"><svg id="molSvg" viewBox="-200 -200 400 400" role="img" aria-label="Skeletal formula"></svg></div>
+          <div class="mol-info fade-swap" id="molInfo" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="card c5 rise" id="card-ml" data-scale>
+        <span class="tag kind comp"><span class="lz">智能调香</span><span class="le">Data-driven design</span></span>
+        <h3><span class="lz">从描述符到香气类别</span><span class="le">From descriptors to odour classes</span></h3>
+        <p class="desc"><span class="lz">由分子描述符预测香气类别的示意模型。点击右侧的香气类别，可显示权重较大的连接。</span><span class="le">A schematic model that predicts odour class from molecular descriptors. Click an odour class to highlight the strongest connections.</span></p>
+        <svg id="netSvg" viewBox="0 0 640 420" role="img" aria-label="Neural network schematic"></svg>
+        <p class="note"><span class="lz">示意图，权重为随机生成。</span><span class="le">Schematic only; weights are random.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="scale" id="scale">
+  <div class="scale-sticky">
+    <div class="wrap scale-inner">
+      <div class="story-head">
+        <div><span class="sub-kicker dark"><span class="lz">研究方向 · 分子模拟</span><span class="le">Research · Molecular simulation</span></span><h2 class="scale-title"><span class="lz">从液滴到受体</span><span class="le">From droplet to receptor</span></h2><p class="scale-sub"><span class="lz">以薰衣草精油中的芳樟醇为例，从精油液滴逐级放大到受体结合口袋。点击上方的尺度标签，或用画面右下角的 + / − 逐级放大缩小。</span><span class="le">Using linalool from lavender oil as an example, the view zooms from an oil droplet down to a receptor binding pocket. Select a scale above, or use the + / − buttons to zoom in and out step by step.</span></p></div>
+        <div class="seg dark-seg" role="tablist" id="lvSeg"><span class="thumb"></span>
+          <button role="tab" aria-selected="true"><span class="lz">乳液液滴</span><span class="le">Droplet</span></button><button role="tab"><span class="lz">环糊精包合</span><span class="le">Cyclodextrin</span></button><button role="tab"><span class="lz">分子对接</span><span class="le">Docking</span></button><button role="tab"><span class="lz">动力学模拟</span><span class="le">Dynamics</span></button>
+        </div>
+      </div>
+      <div class="scale-body">
+        <div class="scale-stage">
+          <canvas id="scaleCanvas" aria-label="Multiscale animation"></canvas>
+          <div class="sbar"><i id="sbarLine"></i><span id="sbarText">10 μm</span></div>
+          <div class="md-hud" id="mdHud"><span class="hud-tag"><span class="lz">分子动力学轨迹 · 慢速回放</span><span class="le">MD trajectory · slowed playback</span></span><span class="lz">模拟时间</span><span class="le">Time</span> <b id="hudTime">0.0</b> ps<br><span class="lz">氢键</span><span class="le">H-bond</span> O–H···O <b id="hudD">2.8</b> Å<br><span class="lz">相互作用能</span><span class="le">Interaction energy</span> <b id="hudE">-8.5</b> kcal/mol<br><span class="lz">状态</span><span class="le">State</span> <b id="hudSt"></b><canvas id="hbChart" width="220" height="64" aria-label="H-bond distance"></canvas><span class="hud-cap"><span class="lz">氢键距离轨迹</span><span class="le">H-bond distance trace</span></span></div>
+          <div class="zoom-btns"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button></div>
+        </div>
+        <div class="scale-side">
+          <div class="lv-text">
+            <article class="lv on"><span class="mode"><span class="lz">示意动画 · 第 1 步</span><span class="le">Schematic · step 1</span></span><h3><span class="lz">一滴薰衣草精油</span><span class="le">A droplet of lavender oil</span></h3><p><span class="lz">薰衣草精油的主要成分是芳樟醇（约 25%～38%）和乙酸芳樟酯。精油难溶于水，在护肤品和香氛中常以乳液形式使用，液滴直径从几百纳米到几十微米，在水中做布朗运动。下一步放大橙色高亮的液滴。</span><span class="le">The main components of lavender oil are linalool (about 25 to 38%) and linalyl acetate. Essential oils are poorly soluble in water, so skin-care and fragrance products often use them as emulsions, with droplets from a few hundred nanometres to tens of micrometres across. The highlighted droplet is enlarged in the next step.</span></p></article>
+            <article class="lv"><span class="mode"><span class="lz">示意动画 · 第 2 步</span><span class="le">Schematic · step 2</span></span><h3><span class="lz">芳樟醇进入水相并被环糊精包合</span><span class="le">Linalool enters the water and is captured by cyclodextrin</span></h3><p><span class="lz">芳樟醇分子（橙色骨架，红点为羟基）从液滴表面进入水相。β-环糊精是由七个葡萄糖单元构成的环状分子，疏水空腔可容纳一个芳樟醇分子，用于提高水溶性、减少挥发并控制释放。右侧紫色团块是下一步放大的受体蛋白。</span><span class="le">Linalool molecules (orange skeleton, hydroxyl in red) leave the droplet surface and enter the water. β-Cyclodextrin is a ring of seven glucose units whose hydrophobic cavity can hold one linalool molecule; inclusion improves water solubility, reduces evaporation and allows controlled release. The purple object on the right is the receptor protein shown in the next step.</span></p></article>
+            <article class="lv"><span class="mode"><span class="lz">示意动画 · 第 3 步</span><span class="le">Schematic · step 3</span></span><h3><span class="lz">分子对接</span><span class="le">Molecular docking</span></h3><p><span class="lz">芳樟醇扩散到受体附近。此处以嗅觉受体为例，这类受体除鼻腔外也在皮肤和肠道细胞中表达（异位嗅觉受体）。对接程序在结合口袋内外尝试不同的位置和朝向（半透明的候选构象），并为每个构象打分，分数越低表示结合越有利。打分最低的构象作为下一步动力学模拟的起点。</span><span class="le">Linalool diffuses towards the receptor, here an olfactory receptor. Besides the nose, such receptors are also expressed in skin and gut cells (ectopic olfactory receptors). The docking program tries different positions and orientations inside and around the binding pocket (the faint candidate poses) and scores each one; lower scores mean more favourable binding. The best-scoring pose is the starting point for the simulation in the next step.</span></p></article>
+            <article class="lv"><span class="mode live"><span class="lz">实时计算 · 第 4 步</span><span class="le">Live calculation · step 4</span></span><h3><span class="lz">分子动力学模拟</span><span class="le">Molecular dynamics</span></h3><p><span class="lz">从对接构象出发，在原子尺度上计算芳樟醇在口袋中的热运动，并放慢播放。芳樟醇的羟基与丝氨酸（Ser）形成氢键，碳链位于苯丙氨酸、亮氨酸等疏水残基之间；左上角显示氢键距离和相互作用能。调节温度可观察变化：310 K（体温）时芳樟醇稳定结合，600 K 时氢键频繁断裂，1200 K 时配体逐渐离开口袋，之后可能重新进入。分子动力学模拟用这类轨迹估计结合强度。</span><span class="le">Starting from the docked pose, the thermal motion of linalool in the pocket is calculated at the atomic scale and played back slowly. The hydroxyl group of linalool forms a hydrogen bond with a serine (Ser), and the carbon chain sits between hydrophobic residues such as phenylalanine and leucine. The panel at the top left shows the hydrogen-bond distance and interaction energy. At 310 K (body temperature) linalool stays bound; at 600 K the hydrogen bond breaks often; at 1200 K the ligand gradually leaves the pocket and may re-enter later. Molecular dynamics uses trajectories of this kind to estimate binding strength.</span></p></article>
+          </div>
+          <div class="ctrl">
+            <label for="tSlider"><span class="lz">模拟温度</span><span class="le">Temperature</span><output id="tOut">310 K</output></label>
+            <input type="range" id="tSlider" min="0.15" max="2.2" step="0.01" value="0.45">
+            <div class="ctrl-row"><button class="chip-btn" data-t="0.45"><span class="lz">体温 310 K</span><span class="le">310 K (body)</span></button><button class="chip-btn" data-t="0.871">600 K</button><button class="chip-btn" data-t="1.742">1200 K</button><button class="chip-btn" id="mdReset"><span class="lz">重新结合</span><span class="le">Reset</span></button></div>
+            <p class="fine"><span class="lz">前三个层级为示意动画，尺寸未按比例绘制；第四个层级为实时计算的二维简化模型（Langevin 动力学），残基和相互作用参数为示意，不对应任何具体受体的晶体结构。</span><span class="le">The first three levels are schematic animations and are not to scale. The fourth is a simplified two-dimensional model computed live (Langevin dynamics); its residues and interaction parameters are illustrative and do not correspond to the crystal structure of any particular receptor.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap"><span><span class="lz">北京工商大学　芳香与健康实验室</span><span class="le">Aroma and Health Laboratory, Beijing Technology and Business University</span></span><span><span class="lz">负责人：吴华 副教授</span><span class="le">Head: Associate Professor Hua Wu</span></span><span>© 2026</span></div></footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/data.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

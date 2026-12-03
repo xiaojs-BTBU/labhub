@@ -1,4 +1,4 @@
-# Lab Hub 交接说明（handsoff）
+﻿# Lab Hub 交接说明（handsoff）
 
 > 用途：下次接手网站更新时，先读本文件，快速恢复上下文。最后更新：2026-11-24。
 
@@ -103,6 +103,7 @@ npx prisma generate
 
 ## 9. 变更记录（近期）
 
+- 2026-12-02：与实验室官网合并。官网（多页面静态站，源码 `site/`）挂在根路径 `/`，栏目为首页、研究方向、新闻、研究成果、团队、资源、招生、联系；Lab Hub 改挂 `/hub/`（Vite `base` 与 `BrowserRouter basename` 均为 `/hub`），作为官网导航中的「内部平台」入口，仍需登录。旧地址 `/login`、`/register`、`/wiki`、`/datasets`、`/members` 301 跳转到 `/hub/` 下；未知页面返回 `site/404.html`。Dockerfile 新增 `COPY site ./site`。Lab Hub 主题色改为与官网一致的紫色，顶栏与登录页加「返回实验室官网」链接。上线后访问 `https://labaroma.cn/` 为官网，`https://labaroma.cn/hub/` 为内部平台
 - 2026-11-24：SOP 与手册放开上传类型。新增 `server/lib/uploadTypes.js` 统一白名单/内联/禁止类型；允许 PPT/PPTX、XLS/XLSX、TXT/MD/CSV、ZIP/7Z 与图片，明确拒绝 HTML/SVG/JS/EXE 等可脚本或可执行类型；文件头校验按类型扩展（docx/pptx/xlsx 查内部条目、ppt/xls 查 OLE 头、zip/7z/PDF/图片查魔数）；`/uploads` 对非内联类型强制附件下载并加 nosniff；`fileType` 改为按服务器扩展名归一化；详情页新增图片预览与「不支持预览」下载卡片
 - 2026-11-23：指南升至 v1.4，确立“两类空间”：公共区 `lab` 只放整理好的成品，学生默认只读、仅本人提交目录可写；个人区 `home` 为日常工作区（草稿、中间文件），本人读写、互不可见，由学生自行通过 SMB（H:）或 Synology Drive 同步。第四章改为双盘符 L:=lab、H:=home，附录 A/B 与前后口径同步；文献汇总简化为直接写入 `06_Literature`：取消 Lab_ 集合前缀，学生个人库全部文献按 Zotero 顶层集合名建项目、按学生分文件夹，未归类进 `_Unfiled`，清单放 `06_Literature/manifest.csv`；旧版 v1.3 已删除
 - 2026-11-23：指南升至 v1.3，文献方案改为“个人 WebDAV 家目录 + 后台按项目汇总”：学生只用个人 Zotero 与自己的 NAS 账号，附件以 `<附件Key>.zip` / `.prop` 落在 `homes/<拼音>/zotero`；NAS 脚本用只读 Zotero API Key 读集合结构、解包并按 `Lab_` 前缀过滤，汇总到 `06_Literature/_Overview/<项目>/<学生>/`，生成 `_Index/manifest.csv`；不再使用 ZotMoov、映射盘符或独立 `zotero` 共享文件夹
