@@ -1,7 +1,7 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CLIENT_DIST, DATA_DIR, PORT, UPLOAD_DIR } from './config.js';
+import { CLIENT_DIST, DATA_DIR, PORT, SITE_DIR, UPLOAD_DIR } from './config.js';
 import { prisma } from './lib/prisma.js';
 import { seed } from './lib/seed.js';
 import authRoutes from './routes/auth.js';
@@ -52,18 +52,31 @@ app.use(
   }),
 );
 
-// 前端静态资源 + SPA 路由回退
-const indexHtml = path.join(CLIENT_DIST, 'index.html');
-app.use(express.static(CLIENT_DIST, { index: false }));
-app.use((req, res, next) => {
-  if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
-  if (!fs.existsSync(indexHtml)) {
-    return res.status(503).type('text/plain').send('前端尚未构建，请先在 client 目录执行 npm run build');
+// 内部平台旧地址（合并前挂在根路径）统一跳转到 /hub 下，保留原有书签可用
+const LEGACY_HUB_PATHS = ['/login', '/register', '/wiki', '/datasets', '/members'];
+app.get(LEGACY_HUB_PATHS.flatMap((p) => [p, `${p}/*`]), (req, res) => res.redirect(301, `/hub${req.originalUrl}`));
+
+// 实验室官网：公开的多页面静态站点（/、/research.html、/team.html …）
+app.use(express.static(SITE_DIR, { extensions: ['html'] }));
+
+// 内部平台：React 单页应用，挂载在 /hub，需登录使用
+const hubIndex = path.join(CLIENT_DIST, 'index.html');
+// Express 默认不区分末尾斜杠，只对不带斜杠的 /hub 做跳转，避免 /hub/ 循环重定向
+app.get('/hub', (req, res, next) => (req.originalUrl.startsWith('/hub/') ? next() : res.redirect(301, '/hub/')));
+app.use('/hub', express.static(CLIENT_DIST, { index: false }));
+app.get('/hub/*', (_req, res) => {
+  if (!fs.existsSync(hubIndex)) {
+    return res.status(503).type('text/plain').send('内部平台前端尚未构建，请先执行 npm run build');
   }
-  res.sendFile(indexHtml);
+  res.sendFile(hubIndex);
 });
 
-app.use((req, res) => res.status(404).json({ error: '接口不存在' }));
+// 其余地址：页面请求返回官网 404 页，接口请求返回 JSON
+const site404 = path.join(SITE_DIR, '404.html');
+app.use((req, res) => {
+  if (req.method === 'GET' && !req.path.startsWith('/api') && fs.existsSync(site404)) return res.status(404).sendFile(site404);
+  res.status(404).json({ error: '接口不存在' });
+});
 
 app.use((err, _req, res, _next) => {
   if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: '请求体不是合法的 JSON' });
@@ -76,7 +89,8 @@ app.use((err, _req, res, _next) => {
 async function start() {
   await seed();
   app.listen(PORT, () => {
-    console.log(`Lab Hub 已启动: http://localhost:${PORT}`);
+    console.log(`实验室官网: http://localhost:${PORT}/`);
+    console.log(`内部平台 Lab Hub: http://localhost:${PORT}/hub/`);
     console.log(`数据目录: ${DATA_DIR}`);
   });
 }

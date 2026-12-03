@@ -22,7 +22,7 @@ export async function api(path, { method = 'GET', body, allow401 = false } = {})
   const res = await fetch(`/api${path}`, { method, headers, body: payload, credentials: 'same-origin' });
 
   if (res.status === 401 && !allow401 && path !== '/auth/login' && path !== '/auth/register') {
-    if (window.location.pathname !== '/login') window.location.replace('/login');
+    if (window.location.pathname !== '/hub/login') window.location.replace('/hub/login');
     throw new ApiError('登录状态已失效，请重新登录', 401);
   }
   if (res.status === 204) return null;

@@ -24,6 +24,7 @@ COPY prisma ./prisma
 RUN npm ci --omit=dev
 
 COPY server ./server
+COPY site ./site
 COPY scripts ./scripts
 COPY --from=client-build /app/client/dist ./client/dist
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { BookOpen, Database, FlaskConical, Home, LogOut, Menu, Users, X } from 'lucide-react';
+import { BookOpen, Database, FlaskConical, Globe, Home, LogOut, Menu, Users, X } from 'lucide-react';
 import { useAuth } from '../auth.jsx';
 
 const NAV_ITEMS = [
@@ -33,8 +33,8 @@ export default function Layout() {
               <FlaskConical size={18} strokeWidth={2.2} />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-semibold tracking-tight text-slate-900">Lab Hub</span>
-              <span className="hidden text-[11px] text-slate-400 sm:block">课题组内部平台</span>
+              <span className="block text-[15px] font-semibold tracking-tight text-slate-900">Lab Hub 内部平台</span>
+              <span className="hidden text-[11px] text-slate-400 sm:block">芳香与健康实验室</span>
             </span>
           </NavLink>
 
@@ -52,6 +52,10 @@ export default function Layout() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
+            <a href="/" className="btn-ghost px-2" title="返回实验室官网">
+              <Globe size={16} />
+              <span className="hidden lg:inline">实验室官网</span>
+            </a>
             <div className="hidden items-center gap-2 sm:flex">
               <span className="text-sm font-medium text-slate-800">{user?.name}</span>
               <span
@@ -113,7 +117,7 @@ export default function Layout() {
       </main>
 
       <footer className="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-xs text-slate-400">
-        Lab Hub · 课题组内部资料，请勿外传
+        Lab Hub · 课题组内部资料，请勿外传 · <a href="/" className="hover:text-slate-600">返回实验室官网</a>
       </footer>
     </div>
   );

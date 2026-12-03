@@ -4,6 +4,21 @@
 
 前后端打包进**单个容器**，由 Express 在 3000 端口同时提供 API 与前端静态页面；数据统一存放在 `./data`（SQLite + Wiki 文档/附件文件）。
 
+## 网站结构（官网 + 内部平台）
+
+同一个 Express 服务同时提供两部分内容：
+
+| 地址 | 内容 | 访问权限 |
+| --- | --- | --- |
+| `/` | 实验室官网首页（`site/index.html`） | 公开 |
+| `/research.html` 等 | 官网各栏目页：研究方向、新闻、研究成果、团队、资源、招生、联系 | 公开 |
+| `/hub/` | 内部平台 Lab Hub：首页（公告与快捷入口）、SOP 与手册、数据台账、成员名单 | 需登录 |
+| `/api/*`、`/uploads/*` | 内部平台接口与附件 | 需登录（登录、注册接口除外） |
+
+- 官网是纯静态多页面，源码在 `site/`：各页面 HTML 独立，共用 `site/assets/site.css` 与 `site/assets/site.js`；论文、新闻、仪器、成员等内容集中在 `site/assets/data.js`，图片在 `site/assets/img/`。导航栏右上角按钮切换中英文。
+- 内部平台前端以 `/hub/` 为基础路径构建（`client/vite.config.js` 的 `base` 与 `BrowserRouter` 的 `basename`）。合并前的旧地址（`/login`、`/register`、`/wiki`、`/datasets`、`/members`）会 301 跳转到 `/hub/` 下。
+- 本地运行 `npm start` 后访问 <http://localhost:3000>（官网）与 <http://localhost:3000/hub/>（内部平台）；`npm run dev` 时内部平台的热更新地址为 <http://localhost:5173/hub/>。
+
 ## 技术栈
 
 - 前端：React 18 + Vite + Tailwind CSS + Lucide Icons
@@ -62,6 +77,8 @@ npm start         # 单端口访问 http://localhost:3000
 ```
 
 ## 阿里云 Docker 部署
+
+> 日常更新线上网站的完整步骤（打包、上传、备份、重建、检查、回退）见 [DEPLOY.md](DEPLOY.md)。
 
 ```bash
 # 上传代码到服务器后
