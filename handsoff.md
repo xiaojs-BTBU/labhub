@@ -1,18 +1,18 @@
 ﻿# Lab Hub 交接说明（handsoff）
 
-> 用途：下次接手网站更新时，先读本文件，快速恢复上下文。最后更新：2026-11-24。
+> 用途：下次接手网站更新时，先读本文件，快速恢复上下文。最后更新：2026-12-03。
 
 ## 1. 项目定位
 
-高校课题组内部平台「Lab Hub（极简版）」。核心原则：结构干净、单容器部署、界面清爽科研风。**不要擅自增加看板（Kanban）、仪器预约、大文件上传等冗余功能。**
+高校课题组网站：对外为实验室官网（`site/` 静态多页面），对内为内部平台「Lab Hub（极简版）」。核心原则：结构干净、单容器部署、界面清爽科研风。**不要擅自增加看板（Kanban）、仪器预约、大文件上传等冗余功能。**
 
 - 本地目录：`d:\work\LabHub`
-- 线上地址：<https://labaroma.cn>（`www.labaroma.cn` 自动跳转）
+- 线上地址：官网 <https://labaroma.cn/>（`www.labaroma.cn` 自动跳转），内部平台 <https://labaroma.cn/hub/>（需登录）
 - 管理员邮箱：`xiaojs@btbu.edu.cn`（密码由本人保管，未记录在本文件）
 
 ## 2. 技术栈与结构
 
-- 前端：React 18 + Vite + Tailwind CSS + Lucide Icons，打包到 `client/dist`，由 Express 托管，单端口 3000
+- 前端：React 18 + Vite + Tailwind CSS + Lucide Icons，打包到 `client/dist`，由 Express 挂在 `/hub/`；官网为 `site/` 下静态多页面，挂在根路径 `/`，同一端口 3000
 - 后端：Node.js（固有 ESM）+ Express + Prisma + SQLite + Multer + bcryptjs + JWT（httpOnly Cookie）
 - 数据目录：`./data`（容器内 `/app/data`）
   - `labhub.db`：SQLite
@@ -22,6 +22,8 @@
   - `server/routes/`：auth、announcements、links、wiki、datasets、members、upload
   - `server/lib/seed.js`：首次初始化
   - `prisma/schema.prisma`：5 张表
+  - `site/`：官网静态多页面（各页面 HTML + `assets/`）
+  - `DEPLOY.md`：线上更新、备份与回退步骤
 
 ## 3. 数据模型（SQLite，禁用 enum / 数组，全部 String）
 
@@ -41,7 +43,7 @@
   - PDF 与图片在页面内直接展示；Word 用 `docx-preview` 懒加载按页近似渲染；其余类型改为附件下载卡片
   - 分类：实验 SOP / 仪器与试剂盒指南 / 避坑指南；搜索仅覆盖标题、文件名、标签
   - 全员可新建/编辑，仅管理员或作者可删除；删除会同步清理磁盘文件
-- 数据台账：只登记群晖 NAS 路径，不上传大文件；类别/年份联动预填路径；一键复制、筛选、CSV 导出（带 UTF-8 BOM）；仅管理员或本人可删除。NAS 目录规范与使用指南见 `docs/LabHub_群晖NAS目录结构与使用指南_v1.4.docx`，另有分册 `docs/LabHub_NAS_学生使用指南_v1.0.docx`（学生必读，7 页）与 `docs/LabHub_NAS_管理员操作指南_v1.0.docx`（按第 1–11 步顺序执行，11 页）。顶层固定 `01_RawData / 02_Theses / 03_Publications`，与台账前缀一致；空间分两类：公共区 `lab`（默认只读，仅本人提交目录可写，只放整理好的成品）与个人区 `home`（实际 `/volume1/homes/<拼音>`，本人读写、互不可见，学生自己通过 SMB 或 Synology Drive 同步）；`06_Literature` 由后台脚本把学生个人 WebDAV 家目录中的 zip 解包，直接按 Zotero 顶层集合名建项目、按学生分文件夹汇总（不设 Lab_ 前缀，未归类进 `_Unfiled`），清单为 `06_Literature/manifest.csv`，学生只读。
+- 数据台账：只登记群晖 NAS 路径，不上传大文件；类别/年份联动预填路径；一键复制、筛选、CSV 导出（带 UTF-8 BOM）；仅管理员或本人可删除。NAS 目录规范沿用《群晖NAS目录结构与使用指南》v1.4（三份指南已从仓库移除，不在版本库中）。顶层固定 `01_RawData / 02_Theses / 03_Publications`，与台账前缀一致；空间分两类：公共区 `lab`（默认只读，仅本人提交目录可写，只放整理好的成品）与个人区 `home`（实际 `/volume1/homes/<拼音>`，本人读写、互不可见，学生自己通过 SMB 或 Synology Drive 同步）；`06_Literature` 由后台脚本把学生个人 WebDAV 家目录中的 zip 解包，直接按 Zotero 顶层集合名建项目、按学生分文件夹汇总（不设 Lab_ 前缀，未归类进 `_Unfiled`），清单为 `06_Literature/manifest.csv`，学生只读。
 - 成员名单：按身份分组；本人可改年级/研究方向/邮箱/密码；管理员可改身份/角色或删除成员
 
 ## 5. 安全相关（已实施）
@@ -62,7 +64,7 @@
 - Compose：单服务，仅监听 `127.0.0.1:3000`，由宿主机 Nginx 反代 443
 - Nginx 配置：`/etc/nginx/conf.d/labhub.conf`
 - HTTPS：Let's Encrypt，`certbot-renew.timer` 自动续期
-- 环境变量（`/opt/labhub/.env`）：`NODE_ENV`、`DATABASE_URL`、`UPLOAD_DIR`、`JWT_SECRET`、`LAB_INVITE_CODE`、`INIT_ADMIN_PASSWORD`、`UPLOAD_MAX_MB`、`UPLOAD_DAILY_MB`
+- 环境变量（`/opt/labhub/.env`）：`NODE_ENV`、`DATABASE_URL`、`UPLOAD_DIR`、`JWT_SECRET`、`LAB_INVITE_CODE`、`INIT_ADMIN_PASSWORD`、`NAS_DRIVE_URL`、`UPLOAD_MAX_MB`、`UPLOAD_DAILY_MB`
 - 启动流程：`docker-entrypoint.sh` 先 `npx prisma db push`，再 `seed`（仅库空时建默认管理员与快捷入口），最后启动服务
 - 原 Dify 的镜像、容器、数据卷均已清理；`INIT_ADMIN_PASSWORD` 仅在空库时生效
 
@@ -74,7 +76,7 @@
 npm install                 # 根目录
 npm --prefix client install
 npm --prefix client run build
-npm start                   # 单端口 3000
+npm start                   # 官网 http://localhost:3000/，内部平台 /hub/
 ```
 
 本地 Prisma CLI 注意：`.env` 中 `DATABASE_URL=file:./data/labhub.db` 会被 CLI 按 `prisma/` 目录解析，需显式覆盖：

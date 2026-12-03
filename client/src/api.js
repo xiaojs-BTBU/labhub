@@ -1,3 +1,7 @@
+/** 内部平台挂载路径（由 Vite 的 base 推导，如 `/hub/`），避免在多处硬编码 */
+const BASE_URL = import.meta.env.BASE_URL;
+const LOGIN_PATH = `${BASE_URL}login`;
+
 export class ApiError extends Error {
   constructor(message, status) {
     super(message);
@@ -22,7 +26,7 @@ export async function api(path, { method = 'GET', body, allow401 = false } = {})
   const res = await fetch(`/api${path}`, { method, headers, body: payload, credentials: 'same-origin' });
 
   if (res.status === 401 && !allow401 && path !== '/auth/login' && path !== '/auth/register') {
-    if (window.location.pathname !== '/hub/login') window.location.replace('/hub/login');
+    if (window.location.pathname !== LOGIN_PATH) window.location.replace(LOGIN_PATH);
     throw new ApiError('登录状态已失效，请重新登录', 401);
   }
   if (res.status === 204) return null;

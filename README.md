@@ -28,12 +28,13 @@
 
 ```
 LabHub/
-├── client/               # React + Vite 前端
+├── client/               # React + Vite 前端（挂载在 /hub/）
 │   └── src/
 │       ├── components/   # 布局、弹窗等通用组件
 │       └── pages/        # 登录 / 首页 / Wiki / 台账 / 成员
+├── site/                 # 实验室官网（静态多页面，挂在根路径 /）
 ├── server/               # Express 后端
-│   ├── index.js          # 服务入口（托管 dist + API）
+│   ├── index.js          # 服务入口（官网 + /hub 静态页 + API）
 │   ├── config.js         # 路径与环境变量
 │   ├── middleware/       # JWT 鉴权
 │   ├── routes/           # 各业务接口
@@ -42,6 +43,7 @@ LabHub/
 ├── scripts/db-push.mjs   # 本地同步数据库结构
 ├── Dockerfile            # 多阶段构建
 ├── docker-compose.yml
+├── DEPLOY.md             # 线上更新、备份与回退步骤
 └── .env.example
 ```
 
@@ -61,7 +63,7 @@ npm run db:push
 npm run dev
 ```
 
-访问 <http://localhost:5173>。
+访问 <http://localhost:5173/hub/>（Vite 开发服务器只提供内部平台；官网需 `npm start` 后在 3000 端口查看）。
 
 首次启动会自动写入示例数据：
 
@@ -73,7 +75,7 @@ npm run dev
 
 ```bash
 npm run build     # 构建前端到 client/dist
-npm start         # 单端口访问 http://localhost:3000
+npm start         # 官网 http://localhost:3000/，内部平台 /hub/
 ```
 
 ## 阿里云 Docker 部署
@@ -90,7 +92,7 @@ cd LabHub
 docker compose up -d --build
 ```
 
-浏览器访问 `http://<服务器公网IP>:3000`。
+浏览器访问 `http://<服务器公网IP>:3000/`（官网）与 `http://<服务器公网IP>:3000/hub/`（内部平台）。
 
 - 容器启动时会自动执行 `prisma db push` 并写入初始化数据（仅数据库为空时）。
 - 宿主机 `./data` 挂载到容器 `/app/data`，**定期备份该目录即可**（含 `labhub.db` 与 `uploads`）。
@@ -109,6 +111,7 @@ docker compose up -d --build
 | `JWT_SECRET` | JWT 签名密钥，生产务必修改 | 开发默认值 |
 | `LAB_INVITE_CODE` | 注册邀请码 | `labhub2026` |
 | `INIT_ADMIN_PASSWORD` | 首次初始化管理员密码 | `admin123456` |
+| `NAS_DRIVE_URL` | 首页「群晖 Drive 数据盘」快捷入口地址（仅初始化时写入） | `https://drive.lab.local` |
 
 ## 功能与权限
 

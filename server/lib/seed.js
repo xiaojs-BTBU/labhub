@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { INIT_ADMIN_PASSWORD } from '../config.js';
+import { INIT_ADMIN_PASSWORD, NAS_DRIVE_URL } from '../config.js';
 import { prisma } from './prisma.js';
 
 /**
@@ -25,7 +25,7 @@ export async function seed() {
     data: [
       {
         title: '群晖 Drive 数据盘',
-        url: 'https://drive.lab.local',
+        url: NAS_DRIVE_URL,
         description: '原始数据、毕业论文与发表论文的统一归档入口',
         icon: 'hard-drive',
         sortOrder: 1,

@@ -14,5 +14,6 @@ services:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 必须配置为随机长字符串}
       LAB_INVITE_CODE: ${LAB_INVITE_CODE:-labhub2026}
       INIT_ADMIN_PASSWORD: ${INIT_ADMIN_PASSWORD:-admin123456}
+      NAS_DRIVE_URL: ${NAS_DRIVE_URL:-https://drive.lab.local}
     volumes:
       - ./data:/app/data

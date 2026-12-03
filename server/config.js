@@ -50,6 +50,9 @@ export const INVITE_CODE = (process.env.LAB_INVITE_CODE || '').trim();
 
 export const INIT_ADMIN_PASSWORD = process.env.INIT_ADMIN_PASSWORD || 'admin123456';
 
+/** 首页「群晖 Drive 数据盘」快捷入口地址（仅在数据库为空、初始化示例数据时写入） */
+export const NAS_DRIVE_URL = (process.env.NAS_DRIVE_URL || 'https://drive.lab.local').trim();
+
 export const PORT = Number(process.env.PORT || 3000);
 
 const toPosix = (p) => p.replace(/\\/g, '/');

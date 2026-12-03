@@ -30,7 +30,7 @@ Nginx 是把整个站点转发到 3000 端口，官网和 `/hub/` 都由同一�
 
 ### 第 1 步：本地确认能正常运行
 
-在项目根目录（`D:\zzw\aroma-lab`）打开终端：
+在项目根目录（本地为 `D:\work\LabHub`）打开终端：
 
 ```powershell
 npm run build
@@ -50,7 +50,7 @@ npm start
 tar -czf ..\labhub-update.tar.gz --exclude=node_modules --exclude=client/node_modules --exclude=client/dist --exclude=data --exclude=.env --exclude=.git .
 ```
 
-完成后，在 `D:\zzw` 下会得到 `labhub-update.tar.gz`。
+完成后，项目上级目录会得到 `labhub-update.tar.gz`。
 
 ### 第 3 步：上传到服务器
 
