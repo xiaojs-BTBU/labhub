@@ -798,3 +798,99 @@ body.sub .block:first-child{padding-top:clamp(40px,6vw,72px)}
 .home-fac span{font-size:13.5px;color:var(--ink-soft);line-height:1.7}
 @media (max-width:900px){.home-team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ht-pi{grid-column:1/3;grid-row:auto}.ht-stu{grid-column:1/3}.home-fac{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.home-team,.home-fac{grid-template-columns:minmax(0,1fr)}.ht-pi,.ht-stu{grid-column:auto}.ht-pi{flex-direction:column;align-items:flex-start}}
+
+/* 教师卡片：学术贡献/论文两栏、多行页脚 */
+.co-more{border-top:1px solid var(--line)}
+.co-foot-row+.co-foot-row{margin-top:16px}
+.co-list li i{font-style:italic}
+
+/* ===== 首页 v2：精简首屏、团队按职称排列、结尾邀请 ===== */
+.hero h1{margin:26px 0 12px}
+.hero p.lede{max-width:28em;margin-top:22px;font-size:clamp(16px,1.35vw,19px);color:rgba(255,255,255,.86);font-weight:300;letter-spacing:.02em}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:0;margin-top:clamp(30px,4vw,44px);padding-top:20px;border-top:1px solid rgba(255,255,255,.16);max-width:720px;opacity:0;animation:up 1.2s .8s var(--ease) forwards}
+.hero-meta div{padding-right:clamp(20px,3vw,40px);margin-right:clamp(20px,3vw,40px);border-right:1px solid rgba(255,255,255,.12)}
+.hero-meta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-meta dt{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px}
+.hero-meta dd{font-size:15px;color:rgba(255,255,255,.92);white-space:nowrap}
+html[lang="en"] .hero-meta dd{white-space:normal}
+@media (max-width:640px){.hero-meta{grid-template-columns:minmax(0,1fr);gap:12px}.hero-meta div{border-right:0;margin-right:0;padding-right:0}.hero-meta dd{white-space:normal}}
+
+.statement{padding:clamp(90px,12vw,170px) 0 clamp(50px,7vw,90px)!important}
+.statement p{max-width:24em}
+.home-sec{padding:clamp(56px,7vw,96px) 0}
+.home-sec .sec-top{margin-bottom:clamp(22px,3vw,34px)}
+.home-sec .sec-title{font-size:clamp(30px,3.6vw,48px)!important}
+
+/* 团队：左侧负责人，右侧三位教师（教授在前）+ 学生 */
+.home-team{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;gap:14px!important}
+.ht-pi{grid-row:1/5!important;grid-column:1!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-end;gap:18px!important;padding:clamp(24px,3vw,36px)!important;position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFFFF 40%,#F6F2FE 100%)!important}
+.ht-pi::before{content:"";position:absolute;right:-120px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,190,242,.5),transparent 66%);pointer-events:none}
+.ht-pi>*{position:relative}
+.ht-pi img{width:clamp(120px,12vw,150px)!important;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(141,123,213,.3),0 18px 40px -22px rgba(43,33,96,.55)}
+.ht-pi b{font-size:clamp(30px,3vw,40px)!important;margin:8px 0 4px!important}
+html:not([lang="en"]) .ht-pi b{letter-spacing:.12em}
+.ht-pi p{max-width:30em}
+.ht-co{grid-column:2!important;padding:16px 20px!important}
+.ht-co img{width:58px!important;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(141,123,213,.25)}
+.ht-co b{font-size:18px!important}
+.ht-stu{grid-column:2!important;justify-content:flex-start;background:linear-gradient(120deg,#F1ECFD,#FFF2E1)!important;box-shadow:none!important;border:1px solid rgba(141,123,213,.16)!important}
+.ht-stu i{margin-left:auto;font-style:normal;color:var(--lav-600);font-size:18px;transition:transform .4s var(--apple)}
+.ht-stu:hover i{transform:translateX(4px)}
+@media (max-width:900px){.home-team{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}.ht-pi,.ht-co,.ht-stu{grid-column:1!important;grid-row:auto!important}}
+
+/* 资源：淡色底带 */
+.home-sec-fac{background:linear-gradient(180deg,rgba(255,241,222,0),rgba(255,241,222,.5) 30%,rgba(239,235,252,.5) 80%,rgba(239,235,252,0))}
+
+/* 结尾邀请 */
+.home-sec-cta{padding-top:clamp(20px,3vw,40px)}
+.home-cta{grid-template-columns:minmax(0,1fr) auto!important;align-items:center;padding:clamp(32px,5vw,64px)!important}
+.home-cta h2{font-size:clamp(28px,3.2vw,44px)}
+.home-cta p{max-width:34em}
+.home-cta .cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.home-cta .btn{margin-top:0}
+@media (max-width:760px){.home-cta{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ===== 研究方向 v2：三个方向、短文案 ===== */
+.story-sub{margin-top:10px;font-size:15.5px;color:var(--ink-soft)}
+.st h3{margin-bottom:16px}
+.st p{font-size:16.5px;line-height:1.85;max-width:28em}
+.st .chips{margin-top:22px}
+.st .go{margin-top:28px}
+.lv p{font-size:15.5px;line-height:1.8}
+.lv h3{margin-bottom:4px}
+body.sub .story-sticky{padding-top:clamp(24px,3.5vw,44px)!important}
+
+/* ===== 首页只保留首屏 ===== */
+body[data-page="home"] .hero-wrap{height:100vh;height:100svh}
+body[data-page="home"] footer,body[data-page="home"] .totop{display:none}
+body[data-page="home"] .hero{transform:none!important;border-radius:0!important}
+body[data-page="home"] .hero-inner{opacity:1!important;transform:none!important}
+.hero-meta{grid-template-columns:repeat(2,minmax(0,auto))}
+@media (max-width:640px){.hero-meta{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 招生与合作 ===== */
+.jc-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#FFE2B8;margin-bottom:16px}
+.jc-tag.lav{background:var(--lav-100);color:var(--lav-700)}
+.coop{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(28px,4vw,52px);border-radius:var(--r-xl);background:linear-gradient(135deg,#FFFFFF 50%,#F6F2FE 100%);border:1px solid rgba(70,52,140,.08);box-shadow:var(--shadow)}
+.coop h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.3}
+.coop-head p{margin-top:14px;color:var(--ink-soft);max-width:30em}
+.coop-list{list-style:none;display:grid;gap:12px;counter-reset:c}
+.coop-list li{counter-increment:c;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:18px 20px;border-radius:var(--r-md);background:linear-gradient(160deg,var(--lav-50),#fff 85%);border:1px solid rgba(141,123,213,.14)}
+.coop-list li:nth-child(even){background:linear-gradient(160deg,var(--org-50),#fff 85%);border-color:rgba(240,146,47,.16)}
+.coop-list li::before{content:"0" counter(c);grid-row:1/3;font-family:var(--latin);font-style:italic;font-size:26px;line-height:1.1;color:var(--lav-500);font-synthesis:none}
+.coop-list li:nth-child(even)::before{color:var(--org-500)}
+.coop-list b{font-size:16px}
+.coop-list span{font-size:14px;color:var(--ink-soft)}
+#join .sec-top{margin-bottom:clamp(22px,3vw,36px)}
+@media (max-width:860px){.coop{grid-template-columns:minmax(0,1fr)}}
+.hero-meta{width:fit-content;min-width:min(100%,440px);max-width:100%}
+.join .coop-list li{backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink)}
+.join .coop-list li b{color:var(--ink);font-weight:700}
+.join .coop-list li span{color:var(--ink-soft)}
+.join .coop-head p{color:var(--ink-soft)}
+#join.block{padding-bottom:clamp(20px,3vw,36px)}
+body.sub #contact.block{padding-top:clamp(28px,4vw,52px)}
+
+/* 往届学生：毕业去向 */
+.member .now{display:block;margin-top:3px;color:var(--ink-soft)!important;font-size:13px;line-height:1.6}
+.member .now-k{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--org-700);background:var(--org-100);padding:0 7px;border-radius:5px;margin-right:6px;vertical-align:1px}

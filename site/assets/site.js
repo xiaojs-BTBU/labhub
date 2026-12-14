@@ -8,6 +8,9 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /* 语言切换：onLang 注册的函数先执行一次，切换语言时再重新执行 */
 const langHooks = []; const onLang = f => { langHooks.push(f); f(); };
 
+/* 内部平台由服务器提供（/hub/）。直接双击本地 HTML 文件打开时没有服务器，改为指向线上内部平台 */
+if (location.protocol === 'file:') $$('a.nav-hub, a[href="hub/"], a[href="/hub/"]').forEach(a => { a.href = 'https://labaroma.cn/hub/'; });
+
 /* 页面标题与导航高亮 */
 const pageTitle = () => { const b = document.body.dataset; return T((b.tz ? b.tz + ' | ' : '') + '芳香与健康实验室 · 北京工商大学', (b.te ? b.te + ' | ' : '') + 'Aroma and Health Laboratory, BTBU'); };
 function setTitle(){ document.title = pageTitle(); }
@@ -69,7 +72,7 @@ sprig.querySelectorAll('.draw').forEach((p, i) => { p.style.setProperty('--len',
 const stEl = $('#statement'); let stChars = [];
 if (stEl) {
 stEl.dataset.zh = stEl.textContent.trim();
-onLang(() => { const txt = T(stEl.dataset.zh, stEl.dataset.en), accent = new Set(); stEl.textContent = ''; const keys = T(['芳香植物','精油','成分','屏障','情绪','脑电','组分数据库','复方精油'], ['essential oils','components','skin','gut','mood','composition database','blends']);
+onLang(() => { const txt = T(stEl.dataset.zh, stEl.dataset.en), accent = new Set(); stEl.textContent = ''; const keys = T(['芳香植物','精油','实验','计算','人体','功能型精油配方'], ['aromatic plants','essential oils','experiments','computation','the body','functional essential-oil blends']);
   keys.forEach(k => { let i = -1; while ((i = txt.indexOf(k, i + 1)) >= 0) for (let j = 0; j < k.length; j++) accent.add(i + j); });
   [...txt].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; if (accent.has(i)) s.classList.add('acc'); stEl.appendChild(s); });
   stChars = [...stEl.children]; });
@@ -78,11 +81,12 @@ onLang(() => { const txt = T(stEl.dataset.zh, stEl.dataset.en), accent = new Set
 /* ---------- 研究方向：粒子变形叙事 ---------- */
 if ($('#research')) {
 const story = $('#research'), seg = $('#seg'), segBtns = [...seg.querySelectorAll('button')], sts = $$('.st'), bars = $$('.stage-bar b'), cap = $('#stageCap');
+const NS = segBtns.length; /* 场景数 = 标签数（目前 3 个方向） */
 const caps = () => T(['细胞屏障', '多导脑电波形', 'GC-MS 色谱曲线', '预测模型'], ['Cell barrier', 'Multichannel EEG', 'GC-MS chromatogram', 'Prediction model']);
 const storyTop = () => story.getBoundingClientRect().top + scrollY;
 const storyLen = () => story.offsetHeight - innerHeight;
 /* 点击标签（或点击画面）才切换动画，页面滚动不再驱动它 */
-function goStory(i){ i = (i + 4) % 4; storyF = i; setScene(i); bars.forEach((b, k) => b.style.transform = `scaleX(${k <= i ? 1 : 0})`); if (reduce) drawStory(); else if (!storyVis) requestAnimationFrame(storyLoop); }
+function goStory(i){ i = (i + NS) % NS; storyF = i; setScene(i); bars.forEach((b, k) => b.style.transform = `scaleX(${k <= i ? 1 : 0})`); if (reduce) drawStory(); else if (!storyVis) requestAnimationFrame(storyLoop); }
 segBtns.forEach((b, i) => b.addEventListener('click', () => goStory(i)));
 $('.stage').addEventListener('click', () => goStory(scene + 1));
 bars.forEach((b, k) => b.style.transform = `scaleX(${k === 0 ? 1 : 0})`);
@@ -136,7 +140,7 @@ const SC = (function(){
     for (let i = 0; i < N*.42; i++) { const [x, y] = all[R()*all.length|0], a = R()*6.283, r = .06*Math.sqrt(R()); p.push([x + Math.cos(a)*r, y + Math.sin(a)*r]); }
     while (p.length < N) { const [a, b] = edges[R()*edges.length|0], t = R(); p.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t)]); }
     return p; }
-  const sets = [barrier(), eeg(), chrom(), net()].map(s => s.slice(0, N).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])));
+  const sets = [barrier(), eeg(), chrom(), net()].slice(0, Math.max(2, NS)).map(s => s.slice(0, N).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])));
   const PAL = [[242,138,46],[255,194,138],[197,185,240],[217,207,255],[160,140,225]];
   const ci = Array.from({length:N}, () => { const r = R(); return r < .13 ? 0 : r < .21 ? 1 : r < .55 ? 2 : r < .82 ? 3 : 4; });
   const z = Array.from({length:N}, () => R() * R());                    /* 景深：多数粒子偏远、偏小 */
@@ -155,11 +159,11 @@ sSize(); addEventListener('resize', sSize);
 const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 function drawStory(){
   /* 显示进度以指数缓动追随滚动进度：滚动再快，变形也是平滑滑过去 */
-  const target = clamp(storyF, 0, 3), dt = Math.min(64, Math.max(0, tNow - lastT)); lastT = tNow;
+  const target = clamp(storyF, 0, NS - 1), dt = Math.min(64, Math.max(0, tNow - lastT)); lastT = tNow;
   shownF = reduce ? target : shownF + (target - shownF) * (1 - Math.exp(-dt / 300));
   if (Math.abs(target - shownF) < .0005) shownF = target;
   sctx.clearRect(0, 0, SW, SH); sctx.globalCompositeOperation = 'lighter';
-  const f = shownF, i = Math.min(2, Math.floor(f)), raw = f - i;
+  const f = shownF, i = Math.min(SC.sets.length - 2, Math.floor(f)), raw = f - i;
   const A = SC.sets[i], B = SC.sets[i + 1], S = Math.min(SW, SH) * .42, cx = SW / 2, cy = SH / 2 + 10;
   const flow = Math.sin(clamp((raw - .1) / .8, 0, 1) * Math.PI), time = tNow * .001;
   for (let k = 0; k < SC.N; k++) {
@@ -666,7 +670,7 @@ if ($('#outSeg')) (function(){
   segEl.insertAdjacentHTML('beforeend', kinds.map(([k, n]) => `<button role="tab" data-k="${k}">${n}${LAB[k].length ? ` ${LAB[k].length}` : ''}</button>`).join(''));
   function fmt(k, e){
     if (k === 'papers') return `<div class="t">${esc(tr(e, 'title'))}</div><div class="a">${mark(tr(e, 'authors'))}</div><div class="j"><i>${esc(tr(e, 'journal'))}</i>${e.rest ? esc(e.rest) : ''}${window.EN && e.title_en ? ' (in Chinese)' : ''}${e.volume ? ', ' + esc(e.volume) : ''}${e.pages ? ', ' + esc(e.pages) : ''}${e.rank ? `<span class="rank${e.top ? ' top' : ''}">${esc(rankT(e.rank))}</span>` : ''}</div>${linkRow(e)}`;
-    if (k === 'patents') return `<div class="t">${esc(e.title)}</div><div class="a">${mark(e.authors)}</div><div class="j">${esc(e.number || '')}</div>`;
+    if (k === 'patents') return `<div class="t">${esc(tr(e, 'title'))}</div><div class="a">${mark(tr(e, 'authors'))}</div><div class="j">${T('发明专利', 'Chinese invention patent')} ${esc(e.number || '')}${e.date ? ` · ${T('授权公告日', 'granted')} ${esc(e.date)}` : ''}${e.pub ? ` · ${esc(e.pub)}` : ''}<span class="rank top">${T('已授权', 'Granted')}</span></div>`;
     return `<div class="t">${esc(e.title)}</div><div class="j">${esc(e.source || '')}${e.role ? '，' + esc(e.role) : ''}</div>`; }
   /* DOI 与链接：有 DOI 显示 DOI；没有 DOI 但有期刊页面显示原文链接；都没有时给出百度学术检索 */
   const linkRow = e => e.doi
@@ -694,12 +698,12 @@ if ($('#outSeg')) (function(){
 })();
 if ($('#curGrid')) (function(){
   const ph = m => /^(学生|往届) \d+$/.test(m.name || '');
-  const av = m => `<div class="av${ph(m) ? ' ph' : ''}">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(nm(m))}" loading="lazy">` : esc(ph(m) ? m.no : (window.EN && m.name_en ? m.name_en.trim().charAt(0) : (m.name || '').slice(-1)))}</div>`;
+  const av = m => `<div class="av${ph(m) ? ' ph' : ''}">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(nm(m))}" loading="lazy">` : esc(ph(m) ? m.no : (window.EN && m.name_en ? m.name_en.trim().charAt(0) : /[一-龥]/.test(m.name || '') ? m.name.slice(-1) : (m.name || '').trim().charAt(0)))}</div>`;
   const empty = t => `<div class="stu-empty"><b>${T('名单整理中', 'List in preparation')}</b><span>${t}</span></div>`;
   const nm = m => ph(m) ? T(m.name, (/^学生/.test(m.name) ? 'Student ' : 'Alumnus ') + m.no) : tr(m, 'name');
   const tp = m => m.topic === '信息待补充' ? T(m.topic, 'Details to be added') : tr(m, 'topic');
   /* 年份：数据里写 2024 或「2024 级」都可以，按语言显示 */
-  const yr = (y, alum) => { const n = (String(y || '').match(/\d{4}/) || [])[0]; if (!n) return y ? String(y) : ''; return alum ? T(`${n} 届`, `Class of ${n}`) : T(`${n} 级`, `Entered ${n}`); };
+  const yr = (y, alum) => { const n = (String(y || '').match(/\d{4}/) || [])[0]; if (!n) return y ? String(y) : ''; return alum ? T(`${n} 届毕业生`, `Class of ${n}`) : T(`${n} 级`, `Entered ${n}`); };
   const DEG = { '博士': 'PhD', '硕士': "Master's", '学士': "Bachelor's", '本科': "Bachelor's" };
   const dg = d => d ? (window.EN ? (DEG[d] || d) : d) : '';
   const ROLE = { '博士后': 'Postdoctoral researchers', '博士研究生': 'PhD students', '硕士研究生': "Master's students", '本科生': 'Undergraduates' };
@@ -714,7 +718,7 @@ if ($('#curGrid')) (function(){
   /* 往届学生：按届别从新到旧 */
   const al = [...LAB.alumni].sort((x, y) => String(y.year).localeCompare(String(x.year)) || String(x.no || '').localeCompare(String(y.no || '')));
   const nAl = al.filter(m => !ph(m)).length; $('#alumCount').textContent = nAl ? T(`${nAl} 人`, `${nAl}`) : (al.length ? T('信息收集中', 'being compiled') : '');
-  $('#alumGrid').innerHTML = al.length ? `<ul class="members alum">${al.map(m => `<li class="member">${av(m)}<div><b>${esc(nm(m))}</b><span>${[(window.EN ? [dg(m.degree), yr(m.year, true)] : [yr(m.year, true), dg(m.degree)]).filter(Boolean).join(window.EN ? ', ' : ' '), tp(m)].filter(Boolean).map(esc).join(' · ')}</span>${m.now ? `<span class="now">${T('现就职/深造：', 'Now: ')}${esc(tr(m, 'now'))}</span>` : ''}</div></li>`).join('')}</ul>`
+  $('#alumGrid').innerHTML = al.length ? `<ul class="members alum">${al.map(m => `<li class="member">${av(m)}<div><b>${esc(nm(m))}</b><span>${[(window.EN ? [dg(m.degree), yr(m.year, true)] : [yr(m.year, true), dg(m.degree)]).filter(Boolean).join(window.EN ? ', ' : ' '), tp(m)].filter(Boolean).map(esc).join(' · ')}</span>${m.now ? `<span class="now"><em class="now-k">${T('去向', 'Now')}</em>${esc(tr(m, 'now'))}</span>` : ''}</div></li>`).join('')}</ul>`
     : empty(T('历届毕业生的姓名、届别和毕业去向整理后将在这里展示。', 'Names, graduation years and current positions of former students will be listed here.'));
   });
 })();

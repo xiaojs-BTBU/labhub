@@ -95,7 +95,15 @@ const LAB = {
     { year: 2026, authors: "Gou Y, Wu H, Wu X, Dong G, Li H, Yuan H, Li L", title: "Ceramide Metabolic Pathways and Their Regulation in Adolescent Acne Vulgaris", journal: "International Journal of Molecular Sciences", rest: ", 2026, 27(19): 8737", rank: "新锐3区", doi: "10.3390/ijms27198737" },
     { year: 2026, authors: "吴华, 侯惠芳, 梁前艳, 陈龙清, 吴笛, 朱豪飞, 吴锦华", title: "植物生长调节剂对荷叶铁线蕨不同器官离体繁育的影响", title_en: "Effects of plant growth regulators on in vitro propagation from different organs of Adiantum nelumboides", authors_en: "Wu H, Hou H F, Liang Q Y, Chen L Q, Wu D, Zhu H F, Wu J H", journal_en: "Plant Science Journal", journal: "植物科学学报", rest: ", 2026", rank: "北核+CSCD", doi: "10.11913/PSJ.2095-0837.25094" }
   ],
-  patents: [],
+  /* 授权发明专利：year 取授权公告年份；date 为授权公告日；pub 为授权公告号 */
+  patents: [
+    { year: 2026, date: "2026-07-28", authors: "吴华, 朴秀莲, 肖俊松, 田华峰, 刘梓萱, 袁丽蓉", title: "一种丁香花和肉桂皮精油组合物及其制备方法和应用", number: "ZL 2023 1 0916535.2", pub: "CN 117017834 B",
+      authors_en: "Wu H, Park S Y, Xiao J, Tian H, Liu Z, Yuan L", title_en: "A clove flower and cinnamon bark essential-oil composition, its preparation and use" },
+    { year: 2026, date: "2026-05-15", authors: "吴华, 朴秀莲, 肖俊松, 田华峰, 刘梓萱, 袁丽蓉", title: "一种含香茅精油的组合物、制剂及其制备方法和应用", number: "ZL 2023 1 0916509.X", pub: "CN 116687805 B",
+      authors_en: "Wu H, Park S Y, Xiao J, Tian H, Liu Z, Yuan L", title_en: "A composition and formulation containing lemongrass (Cymbopogon) essential oil, its preparation and use" },
+    { year: 2025, date: "2025-08-15", authors: "吴华, 田华峰, 肖俊松, 马娜", title: "一种复合纤维膜及其制备方法", number: "ZL 2023 1 1558913.0", pub: "CN 117587578 B",
+      authors_en: "Wu H, Tian H, Xiao J, Ma N", title_en: "A composite fibre membrane and its preparation method" }
+  ],
   projects: [],
   /* 资源与平台：model 填仪器品牌型号；img 可放照片（photos/xxx.jpg），没有照片时显示图标 */
   facilities: [
@@ -140,32 +148,21 @@ const LAB = {
     { no: "14", name: "学生 14", role: "", year: "", topic: "信息待补充", photo: "" },
     { no: "15", name: "学生 15", role: "", year: "", topic: "信息待补充", photo: "" }
   ],
-  /* 往届学生：同上，填 name、degree（博士 / 硕士 / 学士）、year（如 2023 届）、topic、now（毕业去向） */
+  /* 往届学生：name、year（毕业年份，如 2023，显示为「2023 届毕业生」）、now（毕业去向）、photo（可选）
+     毕业去向统一写法：「单位（没有单位时写城市） · 岗位或身份（方向）」，例如：
+       成都大学 · 特聘副研究员（油脂与杂粮加工）　　上海 · 算法开发
+     英文 now_en 同样写成 "Organisation (or city) · role (field)"；按毕业年份从新到旧排列 */
   alumni: [
-    { no: "01", name: "往届 01", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "02", name: "往届 02", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "03", name: "往届 03", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "04", name: "往届 04", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "05", name: "往届 05", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "06", name: "往届 06", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "07", name: "往届 07", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "08", name: "往届 08", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "09", name: "往届 09", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "10", name: "往届 10", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "11", name: "往届 11", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "12", name: "往届 12", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "13", name: "往届 13", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "14", name: "往届 14", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "15", name: "往届 15", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "16", name: "往届 16", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "17", name: "往届 17", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "18", name: "往届 18", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "19", name: "往届 19", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "20", name: "往届 20", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "21", name: "往届 21", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "22", name: "往届 22", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "23", name: "往届 23", degree: "", year: "", topic: "信息待补充", now: "" },
-    { no: "24", name: "往届 24", degree: "", year: "", topic: "信息待补充", now: "" }
+    { no: "01", name: "张中伟", name_en: "Zhongwei Zhang", degree: "", year: "2026", topic: "", now: "上海 · 算法开发", now_en: "Shanghai · Algorithm development" },
+    { no: "02", name: "张志文", name_en: "Zhiwen Zhang", degree: "", year: "2026", topic: "", now: "北京 · 海洋生物领域", now_en: "Beijing · Marine biology" },
+    { no: "03", name: "张莹予", name_en: "Yingyu Zhang", degree: "", year: "2026", topic: "", now: "北京 · 化妆品功效评价", now_en: "Beijing · Cosmetic efficacy evaluation" },
+    { no: "04", name: "王景怡", name_en: "Jingyi Wang", degree: "", year: "2025", topic: "", now: "南阳农业职业学院 · 食品专任教师（食品智能加工技术）", now_en: "Nanyang Vocational College of Agriculture · Food science lecturer (intelligent food processing)" },
+    { no: "05", name: "焦鑫鑫", name_en: "Xinxin Jiao", degree: "", year: "2024", topic: "", now: "北京 · 大健康原料技术开发", now_en: "Beijing · Health-ingredient technology development" },
+    { no: "06", name: "Raka Rifat Nowshin", name_en: "Raka Rifat Nowshin", degree: "", year: "2023", topic: "", now: "华南理工大学 · 博士后（食品科学、计算生物学与营养学）", now_en: "South China University of Technology · Postdoctoral researcher (food science, computational biology and nutrition)", photo: "assets/img/people/raka.jpg" },
+    { no: "07", name: "袁玥", name_en: "Yue Yuan", degree: "", year: "2023", topic: "", now: "北京工商大学 · 在读博士（食品科学与工程）", now_en: "Beijing Technology and Business University · PhD candidate (food science and engineering)" },
+    { no: "08", name: "吕雯雯", name_en: "Wenwen Lv", degree: "", year: "2019", topic: "", now: "成都大学 · 特聘副研究员（油脂与杂粮加工）", now_en: "Chengdu University · Distinguished Associate Research Fellow (oil and coarse-grain processing)" },
+    { no: "09", name: "吴洪庆", name_en: "Hongqing Wu", degree: "", year: "2017", topic: "", now: "上海 · 日化原料开发管理", now_en: "Shanghai · Personal-care ingredient development management", photo: "assets/img/people/wuhongqing.jpg" },
+    { no: "10", name: "高志鹏", name_en: "Zhipeng Gao", degree: "", year: "2016", topic: "", now: "华中农业大学 · 博士（生物信息）", now_en: "Huazhong Agricultural University · PhD (bioinformatics)" }
   ],
   photos: [],
   pi: { photo: "assets/img/wuhua.png", email: "wuhua@btbu.edu.cn", office: "北京市房山区 北京工商大学轻工大楼 A309", office_en: "Room A309, Light Industry Building, Liangxiang Campus, BTBU", homepage: "" },
