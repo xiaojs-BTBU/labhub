@@ -105,6 +105,8 @@ npx prisma generate
 
 ## 9. 变更记录（近期）
 
+- 2026-12-15：按 Raka 的英文审阅意见修改官网。英文名改为 Aroma and Health Sciences Laboratory；首页英文导语改写，负责人标为 Principal Investigator / Dr. Hua Wu；研究方向英文标题与简介改写（Aroma and Barrier Biology / Aroma and Psychophysiology / Essential Oil Informatics and Rational Blend Design）；团队英文名加 Prof.（教授）/ Dr.（副教授），吴华老师英文简介重写，「团队教师」英文改为 Affiliated Faculty；在读学生分组改为 Doctoral / Master's Students，往届显示「2025 届硕士毕业生 / Class of 2025 (MS)」（需在 data.js 填 degree）；新闻改为杂志式版面（头条 + 卡片，插画封面，可用 img 字段换真实照片）；研究成果顶部新增「研究亮点」（data.js 的 `featured`）；招生文字改为发送简历与研究兴趣至邮箱；英文导航防换行
+- 2026-12-14：新增杜秋月副教授；按新简历重写郝帅老师简介
 - 2026-12-13：官网内容与版式更新（仅 `site/`，未改内部平台）。首页只保留首屏（去掉研究方向/成果按钮及下方各栏目，首屏信息只留负责人与地点）；页脚去掉负责人；「招生」与「联系」合并为「招生与合作」（`join.html`，新增合作栏目，`contact.html` 改为跳转到 `join.html#contact`）；研究方向由 4 个整合为 3 个并精简文案（粒子动画按标签数自适应）；团队教师新增金建明教授、杜秋月副教授，按教授、副教授排序（金建明、郝帅、肖俊松、杜秋月）；研究成果新增吴华老师 3 项授权发明专利；往届学生更新为 10 人，按届别从新到旧排列，显示「20xx 届毕业生」，去向统一为「单位 · 岗位（方向）」；新增学生照片目录 `site/assets/img/people/`；直接双击本地 HTML 打开时，「内部平台」链接改指向线上 `https://labaroma.cn/hub/`
 - 2026-12-03：统一内部平台新地址相关文档与配置：前端登录跳转与 `BrowserRouter basename` 改由 `import.meta.env.BASE_URL` 推导；`site/404.html` 导航与静态资源改绝对路径；favicon 改为紫色主题；新增 `NAS_DRIVE_URL` 环境变量（初始化快捷入口地址）；README / DEPLOY / handsoff 同步 `/hub/` 地址并修正公网访问与登录范围说明；同日完成线上部署（备份 `/opt/labhub-backup-20261203-1352.tar.gz`）
 - 2026-12-02：与实验室官网合并。官网（多页面静态站，源码 `site/`）挂在根路径 `/`，栏目为首页、研究方向、新闻、研究成果、团队、资源、招生、联系；Lab Hub 改挂 `/hub/`（Vite `base` 与 `BrowserRouter basename` 均为 `/hub`），作为官网导航中的「内部平台」入口，仍需登录。旧地址 `/login`、`/register`、`/wiki`、`/datasets`、`/members` 301 跳转到 `/hub/` 下；未知页面返回 `site/404.html`。Dockerfile 新增 `COPY site ./site`。Lab Hub 主题色改为与官网一致的紫色，顶栏与登录页加「返回实验室官网」链接。上线后访问 `https://labaroma.cn/` 为官网，`https://labaroma.cn/hub/` 为内部平台

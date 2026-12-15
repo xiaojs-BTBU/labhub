@@ -895,3 +895,54 @@ body.sub #contact.block{padding-top:clamp(28px,4vw,52px)}
 .member .now{display:block;margin-top:3px;color:var(--ink-soft)!important;font-size:13px;line-height:1.6}
 .member .now-k{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--org-700);background:var(--org-100);padding:0 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
 .co-intro{font-size:14px;color:var(--ink-soft);line-height:1.75;margin:0 0 10px}
+
+/* ===== 新闻：杂志式版面 ===== */
+.mag{display:grid;gap:clamp(34px,5vw,60px)}
+.mg-cover{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--lav-100);box-shadow:0 1px 2px rgba(43,33,96,.05),0 24px 50px -34px rgba(43,33,96,.45)}
+.mg-cover svg,.mg-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--apple)}
+.mg-feature:hover .mg-cover svg,.mg-feature:hover .mg-cover img,.mg-card:hover .mg-cover svg,.mg-card:hover .mg-cover img{transform:scale(1.035)}
+.mg-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 8px;font-size:14px;color:var(--ink-faint);letter-spacing:.01em}
+.mg-meta span::before{content:"·";margin-right:8px}
+.mg-meta span{color:var(--lav-600)}
+.mag h3{font-family:var(--serif);color:var(--ink);letter-spacing:-.005em}
+.mag h3 a{transition:color .3s}
+.mag h3 a:hover{color:var(--lav-700)}
+.mg-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(34px,5vw,60px);border-bottom:1px solid var(--line)}
+.mg-feature .mg-meta{margin-top:0}
+.mg-feature h3{font-size:clamp(28px,3.3vw,46px);line-height:1.18}
+.mg-feature p{margin-top:16px;font-size:17px;line-height:1.8;color:var(--ink-soft);max-width:32em}
+.mg-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(34px,4vw,52px) clamp(20px,2.6vw,34px)}
+.mg-card{grid-column:span 2;display:flex;flex-direction:column}
+.mg-card:nth-child(-n+2){grid-column:span 3}
+.mg-card h3{font-size:clamp(20px,1.7vw,24px);line-height:1.35}
+.mg-card:nth-child(-n+2) h3{font-size:clamp(22px,2vw,28px)}
+.mg-card p{margin-top:8px;font-size:15px;line-height:1.75;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mg-pub{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;color:var(--ink-faint);transition:color .3s}
+.mg-pub i{font-style:italic}
+.mg-pub b{font-weight:400;transition:transform .4s var(--apple)}
+a.mg-pub:hover{color:var(--lav-700)}
+a.mg-pub:hover b{transform:translateX(4px)}
+@media (max-width:900px){.mg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mg-card,.mg-card:nth-child(-n+2){grid-column:span 1}}
+@media (max-width:760px){.mg-feature{grid-template-columns:minmax(0,1fr)}.mg-feature .mg-meta{margin-top:6px}.mg-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 研究成果：顶部研究亮点 ===== */
+.pub-hl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);margin-bottom:clamp(26px,3.5vw,40px);border-radius:var(--r-xl);overflow:hidden;background:var(--card);border:1px solid rgba(70,52,140,.08);box-shadow:var(--shadow)}
+.pub-hl[hidden]{display:none}
+.hl-cover{position:relative;min-height:280px}
+.hl-cover svg{position:absolute;inset:0;width:100%;height:100%}
+.hl-body{padding:clamp(26px,3.5vw,48px);display:flex;flex-direction:column;align-items:flex-start}
+.hl-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;padding:3px 12px;border-radius:999px;background:var(--org-100);color:var(--org-700);margin-bottom:16px}
+.hl-body h3{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.3;color:var(--ink)}
+.hl-sum{margin-top:14px;font-size:16px;line-height:1.8;color:var(--ink-soft)}
+.hl-meta{display:flex;flex-direction:column;gap:2px;margin-top:14px;font-size:13.5px;color:var(--ink-faint)}
+.hl-meta b{color:var(--ink);font-weight:700}
+.hl-meta i{font-style:italic}
+.hl-body .btn{margin-top:22px}
+@media (max-width:860px){.pub-hl{grid-template-columns:minmax(0,1fr)}.hl-cover{min-height:200px;aspect-ratio:16/9}}
+.join-card .jc-mail{color:#FFE2B8;border-bottom:1px solid rgba(255,226,184,.5);white-space:nowrap}
+.join-card .jc-mail:hover{color:#fff;border-bottom-color:#fff}
+.nav ul a,.brand{white-space:nowrap}
+html[lang="en"] .nav{width:min(1240px,calc(100% - 24px))}
+@media (max-width:1300px){html[lang="en"] .brand .le{display:none!important}}
+@media (max-width:860px){.hl-cover{min-height:0;width:100%}}
+html[lang="en"] .hero h1{font-size:clamp(40px,6vw,88px);line-height:1.08}
