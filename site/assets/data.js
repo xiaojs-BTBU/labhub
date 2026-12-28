@@ -20,19 +20,23 @@ const tr = (o, k) => (window.EN && o[k + '_en']) || o[k];
    ===================================================================== */
 const LAB = {
   news: [
-    { date: "2026-09-14", title: "薰衣草精油缓解皮质醇应激损伤的研究在线发表于 Scientific Reports", text: "研究发现薰衣草精油可协调表皮 GABA 支路与核苷酸代谢，缓解皮质醇诱导的应激损伤。吴华为通讯作者。", link: "https://doi.org/10.1038/s41598-026-71069-1",
-      title_en: "Paper on lavender oil and cortisol-induced stress damage published online in Scientific Reports", text_en: "The study reports that lavender essential oil coordinates the epidermal GABA shunt and nucleotide turnover to reduce cortisol-induced stress damage. Hua Wu is the corresponding author." },
-    { date: "2026-08-03", title: "丁香与肉桂精油协同抗龋研究在线发表于 Flavour and Fragrance Journal", text: "两种精油联用对变异链球菌表现出协同抑菌作用，论文同时解析了其作用机制。", link: "https://doi.org/10.1002/ffj.70123",
+    { date: "2026-09-14", cat: "研究发现", cat_en: "Research discovery", headline: "当薰衣草精油遇上应激生物学", headline_en: "Lavender Oil Meets the Biology of Stress", journal: "Scientific Reports", art: "lavender", title: "薰衣草精油缓解皮质醇应激损伤的研究在线发表于 Scientific Reports", text: "研究发现薰衣草精油可协调表皮 GABA 支路与核苷酸代谢，缓解皮质醇诱导的应激损伤。吴华为通讯作者。", link: "https://doi.org/10.1038/s41598-026-71069-1",
+      title_en: "Paper on lavender oil and cortisol-induced stress damage published online in Scientific Reports", text_en: "The study reports that lavender essential oil coordinates the epidermal GABA shunt and nucleotide turnover to reduce cortisol-induced stress damage. Dr. Hua Wu is the corresponding author." },
+    { date: "2026-08-03", cat: "口腔健康", cat_en: "Oral health", headline: "两种精油，一份协同", headline_en: "Two Oils, One Synergistic Effect", journal: "Flavour and Fragrance Journal", art: "clove", title: "丁香与肉桂精油协同抗龋研究在线发表于 Flavour and Fragrance Journal", text: "两种精油联用对变异链球菌表现出协同抑菌作用，论文同时解析了其作用机制。", link: "https://doi.org/10.1002/ffj.70123",
       title_en: "Paper on clove and cinnamon oils against dental caries published online in Flavour and Fragrance Journal", text_en: "Combined clove and cinnamon oils showed a synergistic antibacterial effect against Streptococcus mutans; the paper also examines the mechanism." },
-    { date: "2026", title: "太空蓝薰衣草与平阴玫瑰精油的网络药理学研究发表于 Computers in Biology and Medicine", text: "分析单方与复方精油在神经退行性疾病和精神疾病中的 GPCR 与非 GPCR 作用机制，与实验室“芳香与情绪”方向相关。", link: "",
-      title_en: "Network pharmacology study of Taikong Blue lavender and Pingyin rose oils published in Computers in Biology and Medicine", text_en: "The study analyses GPCR and non-GPCR mechanisms of single and blended oils in neurodegenerative and psychiatric disorders, related to the lab’s work on aroma and mood." },
-    { date: "2026", title: "平阴玫瑰精油抑制角质形成细胞炎症的研究发表于 International Journal of Molecular Sciences", text: "在 LPS 诱导的 HaCaT 细胞中结合体外实验与计算模拟，评价平阴玫瑰精油的抗炎作用。", link: "",
+    { date: "2026", cat: "芳香与情绪", cat_en: "Aroma and the brain", headline: "复方精油的脑靶点图谱", headline_en: "Blended Oils, Mapped to Brain Targets", journal: "Computers in Biology and Medicine", art: "network", title: "太空蓝薰衣草与平阴玫瑰精油的网络药理学研究发表于 Computers in Biology and Medicine", text: "分析单方与复方精油在神经退行性疾病和精神疾病中的 GPCR 与非 GPCR 作用机制，与实验室“芳香与情绪”方向相关。", link: "https://doi.org/10.1016/j.compbiomed.2026.111681",
+      title_en: "Network pharmacology study of Taikong Blue lavender and Pingyin rose oils published in Computers in Biology and Medicine", text_en: "The study analyses GPCR and non-GPCR mechanisms of single and blended oils in neurodegenerative and psychiatric disorders, related to the lab's work on aroma and mood." },
+    { date: "2026", cat: "屏障生物学", cat_en: "Barrier biology", headline: "玫瑰精油与皮肤生物学", headline_en: "Rose Oil Meets Skin Biology", journal: "International Journal of Molecular Sciences", art: "rose", title: "平阴玫瑰精油抑制角质形成细胞炎症的研究发表于 International Journal of Molecular Sciences", text: "在 LPS 诱导的 HaCaT 细胞中结合体外实验与计算模拟，评价平阴玫瑰精油的抗炎作用。", link: "https://doi.org/10.3390/ijms27073174",
       title_en: "Study of Pingyin rose oil in inflamed keratinocytes published in International Journal of Molecular Sciences", text_en: "In vitro experiments and computer modelling were combined to evaluate the anti-inflammatory effect of Pingyin rose oil in LPS-treated HaCaT cells." },
-    { date: "2026", title: "薰衣草精油活性成分与药理作用综述发表于 International Journal of Molecular Sciences", text: "系统梳理薰衣草精油的活性成分、分子机制与研究前景。", link: "",
+    { date: "2026", cat: "综述", cat_en: "Review", headline: "薰衣草精油研究全景", headline_en: "Lavender Oil: The State of the Science", journal: "International Journal of Molecular Sciences", art: "molecule", title: "薰衣草精油活性成分与药理作用综述发表于 International Journal of Molecular Sciences", text: "系统梳理薰衣草精油的活性成分、分子机制与研究前景。", link: "https://doi.org/10.3390/ijms27156931",
       title_en: "Review of the bioactive constituents and pharmacology of lavender oil published in International Journal of Molecular Sciences", text_en: "The review covers the active constituents of lavender oil, their molecular mechanisms and directions for future research." },
-    { date: "2025-01", title: "团队教师郝帅晋升为教授、博士生导师", text: "郝帅老师从事食源性功能因子与营养代谢研究，与实验室合作发表了多篇薰衣草精油相关论文。", link: "",
-      title_en: "Shuai Hao promoted to Professor and doctoral supervisor", text_en: "Shuai Hao works on food-derived functional factors and nutritional metabolism and has co-authored several papers on lavender oil with the lab." }
+    { date: "2025-01", cat: "团队", cat_en: "People", headline: "郝帅晋升教授、博士生导师", headline_en: "Prof. Shuai Hao Promoted to Full Professor", art: "laurel", title: "团队教师郝帅晋升为教授、博士生导师", text: "郝帅老师从事食源性功能因子与营养代谢研究，与实验室合作发表了多篇薰衣草精油相关论文。", link: "",
+      title_en: "Shuai Hao promoted to Professor and doctoral supervisor", text_en: "Prof. Shuai Hao works on food-derived functional factors and nutritional metabolism and has co-authored several papers on lavender oil with the lab." }
   ],
+  /* 研究成果页顶部的「研究亮点」：doi 必须与下方 papers 中某篇论文一致；换成别的论文只需改 doi 和两段介绍 */
+  featured: { doi: "10.1038/s41598-026-71069-1", art: "lavender",
+    summary: "薰衣草精油通过协调表皮 GABA 支路与核苷酸代谢，缓解皮质醇诱导的应激损伤，从分子层面把芳香、应激与皮肤健康联系起来。",
+    summary_en: "Lavender essential oil coordinates the epidermal GABA shunt and nucleotide turnover to rescue cortisol-induced stress damage, linking aroma, stress and skin health at the molecular level." },
   papers: [
     { year: 2008, authors: "曹剑波, 秦利鸿, 吴华, 陈龙清", title: "悬铃木成熟球果及果毛的形态学观察", title_en: "Morphological observation of mature infructescences and fruit hairs of Platanus", authors_en: "Cao J B, Qin L H, Wu H, Chen L Q", journal_en: "Journal of Huazhong Agricultural University", journal: "华中农业大学学报", rest: ", 2008, 27(2): 313-316", rank: "北核+CSCD" },
     { year: 2008, authors: "Xiao J S, Liu L, Wu H, Xie B J, Yang E N, Sun Z D", title: "Rapid Preparation of Procyanidins B2 and C1 from Granny Smith Apples by Using Low Pressure Column Chromatography and Identification of Their Oligomeric Procyanidins", journal: "Journal of Agricultural and Food Chemistry", rest: ", 2008, 56: 2096-2101", rank: "新锐1区Top", top: true, doi: "10.1021/jf072679x" },
@@ -132,21 +136,21 @@ const LAB = {
   ],
   /* 在读学生：先按编号占位，收集信息后把 name 改成姓名，填上 role（博士研究生 / 硕士研究生 / 本科生）、year、topic 即可；多余的行直接删掉 */
   members: [
-    { no: "01", name: "学生 01", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "02", name: "学生 02", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "03", name: "学生 03", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "04", name: "学生 04", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "05", name: "学生 05", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "06", name: "学生 06", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "07", name: "学生 07", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "08", name: "学生 08", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "09", name: "学生 09", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "10", name: "学生 10", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "11", name: "学生 11", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "12", name: "学生 12", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "13", name: "学生 13", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "14", name: "学生 14", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "15", name: "学生 15", role: "", year: "", topic: "信息待补充", photo: "" }
+    { no: "01", name: "宋靖仪", name_en: "Jingyi Song", role: "博士研究生", year: "2020", topic: "芳香与食源活性成分的抗炎、抗氧化作用", topic_en: "Anti-inflammatory and antioxidant effects of aromatic and food-derived bioactive compounds", photo: "assets/img/people/songjingyi.jpg" },
+    { no: "02", name: "刘钰", name_en: "Yu Liu", role: "硕士研究生", year: "2024", topic: "天然精油对皮肤和呼吸道上皮细胞的保护作用", topic_en: "Protective effects of natural essential oils on skin and airway epithelial cells", photo: "assets/img/people/liuyu.jpg" },
+    { no: "03", name: "李雅丽", name_en: "Yali Li", role: "硕士研究生", year: "2024", topic: "食品源活性物质与机体健康", topic_en: "Food-derived bioactive compounds and human health", photo: "assets/img/people/liyali.jpg" },
+    { no: "04", name: "赵庆霞", name_en: "Qingxia Zhao", role: "硕士研究生", year: "2024", topic: "基于代谢组学的活性与刺激性成分研究", topic_en: "Metabolomics of bioactive and irritant compounds", photo: "assets/img/people/zhaoqingxia.jpg" },
+    { no: "05", name: "赵心蕊", name_en: "Xinrui Zhao", role: "硕士研究生", year: "2024", topic: "抗痤疮复方精油的功效与感官协同评价", topic_en: "Combined efficacy and sensory evaluation of anti-acne essential-oil blends", photo: "assets/img/people/zhaoxinrui.jpg" },
+    { no: "06", name: "赵谦语", name_en: "Qianyu Zhao", role: "硕士研究生", year: "2025", topic: "活性羰基化合物对乳清蛋白结构与消化特性的影响", topic_en: "Effects of reactive carbonyl compounds on the structure and digestibility of whey protein", photo: "assets/img/people/zhaoqianyu.jpg" },
+    { no: "07", name: "林晓洁", name_en: "Xiaojie Lin", role: "硕士研究生", year: "2025", topic: "藻蓝蛋白抗炎肽的筛选与体外抗炎作用", topic_en: "Screening and in vitro anti-inflammatory activity of phycocyanin-derived peptides", photo: "assets/img/people/linxiaojie.jpg" },
+    { no: "08", name: "刘露", name_en: "Lu Liu", role: "硕士研究生", year: "2025", topic: "芳香物质经异位嗅觉受体缓解表皮细胞损伤的机制", topic_en: "How aroma compounds reduce epidermal cell damage through ectopic olfactory receptors", photo: "assets/img/people/liulu.jpg" },
+    { no: "09", name: "伍伟杰", name_en: "Weijie Wu", role: "硕士研究生", year: "2025", topic: "蛋白质结合位点预测与跨模态情绪的生理表征", topic_en: "Protein binding-site prediction and physiological markers of cross-modal emotion", photo: "assets/img/people/wuweijie.jpg" },
+    { no: "10", name: "谭丽娟", name_en: "Lijuan Tan", role: "硕士研究生", year: "2025", topic: "多模态感知与情绪的主客观评价", topic_en: "Multimodal perception and the subjective and objective evaluation of emotion", photo: "assets/img/people/tanlijuan.jpg" },
+    { no: "11", name: "连琛源", name_en: "Chenyuan Lian", role: "硕士研究生", year: "2026", topic: "食品体系中活性羰基化合物与蛋白质的相互作用", topic_en: "Interactions between reactive carbonyl compounds and proteins in food systems", photo: "assets/img/people/lianchenyuan.jpg" },
+    { no: "12", name: "贾若桐", name_en: "Ruotong Jia", role: "硕士研究生", year: "2026", topic: "藻蓝蛋白相关研究", topic_en: "Phycocyanin research", photo: "assets/img/people/jiaruotong.jpg" },
+    { no: "13", name: "崔月杨", name_en: "Yueyang Cui", role: "硕士研究生", year: "2026", topic: "食品感官评价与多模态生理测量", topic_en: "Food sensory evaluation and multimodal physiological measurement", photo: "assets/img/people/cuiyueyang.jpg" },
+    { no: "14", name: "曲凌屹", name_en: "Lingyi Qu", role: "硕士研究生", year: "2026", topic: "精油组分、气味感知与情绪反应的关系", topic_en: "Links between essential-oil composition, odour perception and emotional response", photo: "assets/img/people/qulingyi.jpg" },
+    { no: "15", name: "郑莹", name_en: "Ying Zheng", role: "硕士研究生", year: "2026", topic: "精油成分分析与细胞实验", topic_en: "Essential-oil composition analysis and cell experiments", photo: "assets/img/people/zhengying.jpg" }
   ],
   /* 往届学生：name、year（毕业年份，如 2023，显示为「2023 届毕业生」）、now（毕业去向）、photo（可选）
      毕业去向统一写法：「单位（没有单位时写城市） · 岗位或身份（方向）」，例如：
@@ -162,7 +166,10 @@ const LAB = {
     { no: "07", name: "袁玥", name_en: "Yue Yuan", degree: "", year: "2023", topic: "", now: "北京工商大学 · 在读博士（食品科学与工程）", now_en: "Beijing Technology and Business University · PhD candidate (food science and engineering)" },
     { no: "08", name: "吕雯雯", name_en: "Wenwen Lv", degree: "", year: "2019", topic: "", now: "成都大学 · 特聘副研究员（油脂与杂粮加工）", now_en: "Chengdu University · Distinguished Associate Research Fellow (oil and coarse-grain processing)" },
     { no: "09", name: "吴洪庆", name_en: "Hongqing Wu", degree: "", year: "2017", topic: "", now: "上海 · 日化原料开发管理", now_en: "Shanghai · Personal-care ingredient development management", photo: "assets/img/people/wuhongqing.jpg" },
-    { no: "10", name: "高志鹏", name_en: "Zhipeng Gao", degree: "", year: "2016", topic: "", now: "华中农业大学 · 博士（生物信息）", now_en: "Huazhong Agricultural University · PhD (bioinformatics)" }
+    { no: "10", name: "张凯奇", name_en: "Kaiqi Zhang", degree: "", year: "2017", topic: "", now: "洛阳职业技术学院 · 学工办主任（思政教育）", now_en: "Luoyang Polytechnic · Director, Student Affairs Office (ideological and political education)" },
+    { no: "11", name: "杨芳", name_en: "Fang Yang", degree: "", year: "2017", topic: "", now: "鞍钢集团攀钢集团钒钛钢铁研究院 · 副研究员（钛白生产工艺技术）", now_en: "Pangang Group Research Institute of Vanadium, Titanium and Steel (Ansteel Group) · Associate Research Fellow (titanium dioxide production technology)" },
+    { no: "12", name: "高志鹏", name_en: "Zhipeng Gao", degree: "", year: "2016", topic: "", now: "华中农业大学 · 博士（生物信息）", now_en: "Huazhong Agricultural University · PhD (bioinformatics)" },
+    { no: "13", name: "许梦月", name_en: "Mengyue Xu", degree: "", year: "2015", topic: "", now: "荷兰瓦赫宁根大学 · 博士", now_en: "Wageningen University & Research, the Netherlands · PhD" }
   ],
   photos: [],
   pi: { photo: "assets/img/wuhua.png", email: "wuhua@btbu.edu.cn", office: "北京市房山区 北京工商大学轻工大楼 A309", office_en: "Room A309, Light Industry Building, Liangxiang Campus, BTBU", homepage: "" },

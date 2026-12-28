@@ -12,7 +12,7 @@ const langHooks = []; const onLang = f => { langHooks.push(f); f(); };
 if (location.protocol === 'file:') $$('a.nav-hub, a[href="hub/"], a[href="/hub/"]').forEach(a => { a.href = 'https://labaroma.cn/hub/'; });
 
 /* 页面标题与导航高亮 */
-const pageTitle = () => { const b = document.body.dataset; return T((b.tz ? b.tz + ' | ' : '') + '芳香与健康实验室 · 北京工商大学', (b.te ? b.te + ' | ' : '') + 'Aroma and Health Laboratory, BTBU'); };
+const pageTitle = () => { const b = document.body.dataset; return T((b.tz ? b.tz + ' | ' : '') + '芳香与健康实验室 · 北京工商大学', (b.te ? b.te + ' | ' : '') + 'Aroma and Health Sciences Laboratory, BTBU'); };
 function setTitle(){ document.title = pageTitle(); }
 setTitle();
 $$('#navList a[data-p]').forEach(a => a.classList.toggle('active', a.dataset.p === document.body.dataset.page));
@@ -628,6 +628,95 @@ if ($('#scale')) (function(){
 /* ---------- 数据栏目 ---------- */
 if (LAB.news.length && $('#newsList')) onLang(() => $('#newsList').innerHTML = [...LAB.news].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, +($('#newsList').dataset.limit || 50))
   .map(n => `<li class="rise in"><time>${esc(/^\d{4}$/.test(n.date) ? n.date + T(' 年', '') : n.date)}</time><div><div class="t">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(tr(n, 'title'))}</a>` : esc(tr(n, 'title'))}</div>${n.text ? `<p>${esc(tr(n, 'text'))}</p>` : ''}</div></li>`).join(''));
+/* ---------- 插画封面：新闻与研究亮点（没有照片时使用；新闻条目填 img 字段即可换成真实照片） ---------- */
+let artUid = 0;
+function art(kind, seedStr){
+  const id = 'ar' + (++artUid); let sd = 0; for (const ch of String(seedStr || kind)) sd = (sd * 31 + ch.charCodeAt(0)) % 2147483647; sd = sd || 7;
+  const R = () => (sd = sd * 16807 % 2147483647) / 2147483647, f = v => v.toFixed(1);
+  const W = 600, H = 380; let bg, body = '';
+  const glow = (cx, cy, r, c, o) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}g${c})" opacity="${o}"/>`;
+  const grad = (n, c) => `<radialGradient id="${id}g${n}"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  let defs = grad(1, '#FFD9A8') + grad(2, '#C9BEF2') + grad(3, '#F6AE4E') + grad(4, '#FFFFFF');
+  if (kind === 'lavender' || kind === 'molecule') {
+    bg = ['#F6F1FF', '#E5DCFA'];
+    body += glow(520, 330, 260, 1, .55) + glow(80, 40, 220, 4, .7);
+    if (kind === 'lavender') {
+      for (let k = 0; k < 9; k++) {
+        const x0 = 70 + k * 58 + R() * 30, top = 60 + R() * 90, bend = (R() - .5) * 60, x1 = x0 + bend;
+        body += `<path d="M${f(x0)} ${H + 10} Q${f(x0 + bend * .3)} ${f((H + top) / 2)} ${f(x1)} ${f(top)}" stroke="#7E9F86" stroke-width="2.2" fill="none" opacity=".7"/>`;
+        for (let i = 0; i < 16; i++) { const t = i / 15, y = top + t * 120, x = x1 + (x0 - x1) * t * .25 + (i % 2 ? 7 : -7), rr = 7.5 - t * 2.5;
+          const c = ['#6A57B6', '#8D7BD5', '#54439C', '#B9A8EC'][(i + k) % 4];
+          body += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rr * .72)}" ry="${f(rr)}" transform="rotate(${i % 2 ? 24 : -24} ${f(x)} ${f(y)})" fill="${c}" opacity="${f(.75 + R() * .25)}"/>`; }
+      }
+      for (let i = 0; i < 26; i++) body += `<circle cx="${f(R() * W)}" cy="${f(R() * H * .6)}" r="${f(1.5 + R() * 3)}" fill="${R() < .5 ? '#F6AE4E' : '#8D7BD5'}" opacity="${f(.25 + R() * .4)}"/>`;
+    } else {
+      const hex = (cx, cy, r) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 6 + i * Math.PI / 3; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+      for (let gx = 0; gx < 9; gx++) for (let gy = 0; gy < 6; gy++) { const p = hex(gx * 78 + (gy % 2) * 39, gy * 68, 40); body += `<path d="M${p.map(q => q.map(f).join(' ')).join('L')}Z" fill="none" stroke="#8D7BD5" stroke-width="1" opacity=".14"/>`; }
+      const p = hex(250, 190, 62); body += `<path d="M${p.map(q => q.map(f).join(' ')).join('L')}Z" fill="#FFFFFF" fill-opacity=".55" stroke="#54439C" stroke-width="5" stroke-linejoin="round"/>`;
+      const chain = [[p[0][0], p[0][1]], [p[0][0] + 54, p[0][1] - 31], [p[0][0] + 108, p[0][1]], [p[0][0] + 162, p[0][1] - 31], [p[0][0] + 216, p[0][1]]];
+      body += `<path d="M${chain.map(q => q.map(f).join(' ')).join('L')}" fill="none" stroke="#54439C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      body += `<path d="M${f(p[3][0])} ${f(p[3][1])}l-54 31" stroke="#54439C" stroke-width="5" stroke-linecap="round"/><circle cx="${f(chain[2][0])}" cy="${f(chain[2][1] + 62)}" r="17" fill="#F0922F"/><path d="M${f(chain[2][0])} ${f(chain[2][1])}v45" stroke="#54439C" stroke-width="5"/>`;
+      for (let i = 0; i < 14; i++) body += `<circle cx="${f(380 + R() * 220)}" cy="${f(R() * H)}" r="${f(2 + R() * 4)}" fill="#F6AE4E" opacity="${f(.3 + R() * .4)}"/>`;
+    }
+  } else if (kind === 'clove') {
+    bg = ['#2A1C18', '#4B2F22'];
+    body += glow(470, 90, 260, 3, .35) + glow(120, 330, 220, 1, .18);
+    for (let k = 0; k < 3; k++) { const x = 90 + k * 150 + R() * 40, y = 210 + R() * 80, a = -18 + R() * 36;
+      body += `<g transform="rotate(${f(a)} ${f(x)} ${f(y)})"><rect x="${f(x - 120)}" y="${f(y - 15)}" width="240" height="30" rx="15" fill="#9A5A32"/><rect x="${f(x - 120)}" y="${f(y - 15)}" width="240" height="9" rx="4.5" fill="#C07A47" opacity=".8"/><ellipse cx="${f(x + 120)}" cy="${f(y)}" rx="9" ry="15" fill="#6E3B1F"/><path d="M${f(x + 116)} ${f(y - 8)}q8 8 0 16" stroke="#C07A47" stroke-width="2" fill="none"/></g>`; }
+    for (let k = 0; k < 16; k++) { const x = 30 + R() * 540, y = 40 + R() * 300, a = R() * 360, c = R() < .5 ? '#5A3220' : '#734228';
+      body += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><path d="M0 0v34" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-4" r="8" fill="${c}"/><circle cx="-8" cy="-2" r="4.5" fill="#8A5634"/><circle cx="8" cy="-2" r="4.5" fill="#8A5634"/><circle cx="0" cy="-11" r="4.5" fill="#8A5634"/></g>`; }
+    for (let i = 0; i < 18; i++) body += `<circle cx="${f(R() * W)}" cy="${f(R() * H)}" r="${f(1 + R() * 2.5)}" fill="#FFCB86" opacity="${f(.2 + R() * .5)}"/>`;
+  } else if (kind === 'rose') {
+    bg = ['#FFF4F2', '#F8D9E2'];
+    body += glow(480, 300, 260, 1, .5) + glow(120, 60, 240, 4, .8);
+    const rose = (cx, cy, s) => { let o = ''; const cols = ['#C93D6E', '#DD5A86', '#EA7FA0', '#F3A6BD'];
+      for (let ring = 3; ring >= 0; ring--) { const n = 5 + ring, rr = s * (.28 + ring * .24);
+        for (let i = 0; i < n; i++) { const a = i / n * 360 + ring * 23; o += `<ellipse cx="${f(cx)}" cy="${f(cy - rr * .45)}" rx="${f(rr * .55)}" ry="${f(rr * .62)}" transform="rotate(${f(a)} ${f(cx)} ${f(cy)})" fill="${cols[3 - ring]}" opacity=".9"/>`; } }
+      return o + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(s * .16)}" fill="#B02C5D"/>`; };
+    body += rose(200, 210, 120) + rose(420, 150, 80) + rose(470, 300, 60);
+    for (let i = 0; i < 12; i++) { const x = R() * W, y = R() * H, a = R() * 360; body += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="13" ry="8" transform="rotate(${f(a)} ${f(x)} ${f(y)})" fill="#EA7FA0" opacity="${f(.35 + R() * .4)}"/>`; }
+  } else if (kind === 'network') {
+    bg = ['#1A1433', '#2E2463'];
+    body += glow(150, 120, 260, 2, .35) + glow(480, 290, 240, 3, .3);
+    const pts = []; for (let i = 0; i < 46; i++) { const a = R() * 6.283, r = Math.sqrt(R()); pts.push([300 + Math.cos(a) * r * 230, 190 + Math.sin(a) * r * 135]); }
+    pts.forEach((p, i) => pts.slice(i + 1).forEach(q => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < 82) body += `<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="#C9BEF2" stroke-width="1.2" opacity="${f(.55 - d / 200)}"/>`; }));
+    pts.forEach((p, i) => { const hot = i % 7 === 0; body += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${hot ? 7 : 3.5 + R() * 2.5}" fill="${hot ? '#F6AE4E' : '#C9BEF2'}"/>${hot ? `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="15" fill="none" stroke="#F6AE4E" opacity=".45"/>` : ''}`; });
+  } else {
+    bg = ['#54439C', '#8D7BD5'];
+    body += glow(300, 190, 260, 3, .25) + glow(90, 330, 220, 4, .18);
+    for (const side of [-1, 1]) for (let i = 0; i < 11; i++) { const t = i / 10, a = Math.PI * (.62 + t * .72), x = 300 + side * Math.cos(a) * -120, y = 205 + Math.sin(a) * 120, rot = side * (t * 130 - 30) + (side < 0 ? 180 : 0);
+      body += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="11" ry="25" transform="rotate(${f(rot)} ${f(x)} ${f(y)})" fill="#F6C25A" opacity="${f(.8 + t * .2)}"/>`; }
+    body += `<path d="M300 150l14 29 32 4-23 22 6 32-29-15-29 15 6-32-23-22 32-4z" fill="#FFE2A8"/>`;
+    for (let i = 0; i < 20; i++) body += `<circle cx="${f(R() * W)}" cy="${f(R() * H)}" r="${f(1 + R() * 2.5)}" fill="#FFFFFF" opacity="${f(.2 + R() * .4)}"/>`;
+  }
+  defs += `<linearGradient id="${id}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs><rect width="${W}" height="${H}" fill="url(#${id}bg)"/>${body}</svg>`;
+}
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fmtDate = d => { const m = /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/.exec(String(d || '')); if (!m) return esc(d); const [, y, mo, da] = m;
+  if (!mo) return y; if (!da) return T(`${y} 年 ${+mo} 月`, `${MONTHS[mo - 1]} ${y}`); return T(`${y} 年 ${+mo} 月 ${+da} 日`, `${+da} ${MONTHS[mo - 1]} ${y}`); };
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+
+/* ---------- 新闻：杂志式版面（头条 + 卡片） ---------- */
+if (LAB.news.length && $('#newsMag')) onLang(() => {
+  const list = [...LAB.news].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const cover = n => `<div class="mg-cover">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : art(n.art || 'lavender', n.date + n.title)}</div>`;
+  const meta = n => `<div class="mg-meta"><time>${fmtDate(n.date)}</time>${n.cat ? `<span>${esc(tr(n, 'cat'))}</span>` : ''}</div>`;
+  const head = n => { const t = esc(tr(n, 'headline') || tr(n, 'title')), u = safeUrl(n.link); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t; };
+  const pub = n => { const u = safeUrl(n.link); if (!n.journal) return ''; const inner = `${T('发表于', 'Published in')} <i>${esc(n.journal)}</i>`; return u ? `<a class="mg-pub" href="${esc(u)}" target="_blank" rel="noopener">${inner}<b aria-hidden="true">→</b></a>` : `<span class="mg-pub">${inner}</span>`; };
+  const [first, ...rest] = list;
+  $('#newsMag').innerHTML = `<article class="mg-feature">${cover(first)}<div class="mg-body">${meta(first)}<h3>${head(first)}</h3><p>${esc(tr(first, 'text'))}</p>${pub(first)}</div></article>`
+    + (rest.length ? `<div class="mg-grid">${rest.map(n => `<article class="mg-card">${cover(n)}${meta(n)}<h3>${head(n)}</h3><p>${esc(tr(n, 'text'))}</p>${pub(n)}</article>`).join('')}</div>` : '');
+});
+
+/* ---------- 研究成果：顶部研究亮点 ---------- */
+if ($('#pubHighlight')) onLang(() => {
+  const F = LAB.featured, box = $('#pubHighlight'), p = F && LAB.papers.find(x => x.doi === F.doi);
+  if (!p) { box.hidden = true; return; }
+  const authors = esc(tr(p, 'authors')).replace(LAB.highlight, m => `<b>${m}</b>`);
+  box.innerHTML = `<div class="hl-cover">${art(F.art || 'lavender', 'featured-' + p.doi)}</div><div class="hl-body"><span class="hl-tag">${T('研究亮点', 'Research highlight')}</span><h3>${esc(tr(p, 'title'))}</h3><p class="hl-sum">${esc(tr(F, 'summary'))}</p><div class="hl-meta"><span class="a">${authors}</span><span><i>${esc(p.journal)}</i>, ${esc(p.year)}</span></div><a class="btn btn-grad" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${T('阅读论文', 'Read the paper')} →</a></div>`;
+});
+
 if (LAB.facilities.length && $('#facGrid')) { const ICON = {
     still: '<path d="M6 26h20M10 26V14a6 6 0 0 1 12 0v12"/><path d="M22 14h4l2 4"/><path d="M14 18h4"/>',
     gcms: '<path d="M3 26h26"/><path d="M5 26 9 14l3 8 3-16 3 14 3-6 3 6 3-4 2 10"/>',
@@ -706,7 +795,10 @@ if ($('#curGrid')) (function(){
   const yr = (y, alum) => { const n = (String(y || '').match(/\d{4}/) || [])[0]; if (!n) return y ? String(y) : ''; return alum ? T(`${n} 届毕业生`, `Class of ${n}`) : T(`${n} 级`, `Entered ${n}`); };
   const DEG = { '博士': 'PhD', '硕士': "Master's", '学士': "Bachelor's", '本科': "Bachelor's" };
   const dg = d => d ? (window.EN ? (DEG[d] || d) : d) : '';
-  const ROLE = { '博士后': 'Postdoctoral researchers', '博士研究生': 'PhD students', '硕士研究生': "Master's students", '本科生': 'Undergraduates' };
+  const ROLE = { '博士后': 'Postdoctoral Researchers', '博士研究生': 'Doctoral Students', '硕士研究生': "Master's Students", '本科生': 'Undergraduates' };
+  /* 往届学生：「2025 届硕士毕业生」/ "Class of 2025 (MS)"；degree 填 博士 / 硕士 / 学士（或本科） */
+  const DEG_ZH = { '博士': '博士', '硕士': '硕士', '学士': '本科', '本科': '本科' }, DEG_AB = { '博士': 'Doctorate', '硕士': 'MS', '学士': 'BS', '本科': 'BS' };
+  const alumLabel = m => { const n = (String(m.year || '').match(/\d{4}/) || [])[0], d = m.degree; if (!n) return d ? T((DEG_ZH[d] || d) + '毕业生', DEG_AB[d] || d) : ''; return T(n + ' 届' + (d ? DEG_ZH[d] || d : '') + '毕业生', 'Class of ' + n + (d ? ' (' + (DEG_AB[d] || d) + ')' : '')); };
   onLang(() => {
   /* 在读学生：按身份分组 */
   const order = ['博士后', '博士研究生', '硕士研究生', '本科生'], groups = {};
@@ -718,7 +810,7 @@ if ($('#curGrid')) (function(){
   /* 往届学生：按届别从新到旧 */
   const al = [...LAB.alumni].sort((x, y) => String(y.year).localeCompare(String(x.year)) || String(x.no || '').localeCompare(String(y.no || '')));
   const nAl = al.filter(m => !ph(m)).length; $('#alumCount').textContent = nAl ? T(`${nAl} 人`, `${nAl}`) : (al.length ? T('信息收集中', 'being compiled') : '');
-  $('#alumGrid').innerHTML = al.length ? `<ul class="members alum">${al.map(m => `<li class="member">${av(m)}<div><b>${esc(nm(m))}</b><span>${[(window.EN ? [dg(m.degree), yr(m.year, true)] : [yr(m.year, true), dg(m.degree)]).filter(Boolean).join(window.EN ? ', ' : ' '), tp(m)].filter(Boolean).map(esc).join(' · ')}</span>${m.now ? `<span class="now"><em class="now-k">${T('去向', 'Now')}</em>${esc(tr(m, 'now'))}</span>` : ''}</div></li>`).join('')}</ul>`
+  $('#alumGrid').innerHTML = al.length ? `<ul class="members alum">${al.map(m => `<li class="member">${av(m)}<div><b>${esc(nm(m))}</b><span>${[alumLabel(m), tp(m)].filter(Boolean).map(esc).join(' · ')}</span>${m.now ? `<span class="now"><em class="now-k">${T('去向', 'Now')}</em>${esc(tr(m, 'now'))}</span>` : ''}</div></li>`).join('')}</ul>`
     : empty(T('历届毕业生的姓名、届别和毕业去向整理后将在这里展示。', 'Names, graduation years and current positions of former students will be listed here.'));
   });
 })();
