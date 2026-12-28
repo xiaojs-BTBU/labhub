@@ -136,21 +136,21 @@ const LAB = {
   ],
   /* 在读学生：先按编号占位，收集信息后把 name 改成姓名，填上 role（博士研究生 / 硕士研究生 / 本科生）、year、topic 即可；多余的行直接删掉 */
   members: [
-    { no: "01", name: "学生 01", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "02", name: "学生 02", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "03", name: "学生 03", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "04", name: "学生 04", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "05", name: "学生 05", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "06", name: "学生 06", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "07", name: "学生 07", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "08", name: "学生 08", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "09", name: "学生 09", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "10", name: "学生 10", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "11", name: "学生 11", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "12", name: "学生 12", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "13", name: "学生 13", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "14", name: "学生 14", role: "", year: "", topic: "信息待补充", photo: "" },
-    { no: "15", name: "学生 15", role: "", year: "", topic: "信息待补充", photo: "" }
+    { no: "01", name: "宋靖仪", name_en: "Jingyi Song", role: "博士研究生", year: "2020", topic: "芳香与食源活性成分的抗炎、抗氧化作用", topic_en: "Anti-inflammatory and antioxidant effects of aromatic and food-derived bioactive compounds", photo: "assets/img/people/songjingyi.jpg" },
+    { no: "02", name: "刘钰", name_en: "Yu Liu", role: "硕士研究生", year: "2024", topic: "天然精油对皮肤和呼吸道上皮细胞的保护作用", topic_en: "Protective effects of natural essential oils on skin and airway epithelial cells", photo: "assets/img/people/liuyu.jpg" },
+    { no: "03", name: "李雅丽", name_en: "Yali Li", role: "硕士研究生", year: "2024", topic: "食品源活性物质与机体健康", topic_en: "Food-derived bioactive compounds and human health", photo: "assets/img/people/liyali.jpg" },
+    { no: "04", name: "赵庆霞", name_en: "Qingxia Zhao", role: "硕士研究生", year: "2024", topic: "基于代谢组学的活性与刺激性成分研究", topic_en: "Metabolomics of bioactive and irritant compounds", photo: "assets/img/people/zhaoqingxia.jpg" },
+    { no: "05", name: "赵心蕊", name_en: "Xinrui Zhao", role: "硕士研究生", year: "2024", topic: "抗痤疮复方精油的功效与感官协同评价", topic_en: "Combined efficacy and sensory evaluation of anti-acne essential-oil blends", photo: "assets/img/people/zhaoxinrui.jpg" },
+    { no: "06", name: "赵谦语", name_en: "Qianyu Zhao", role: "硕士研究生", year: "2025", topic: "活性羰基化合物对乳清蛋白结构与消化特性的影响", topic_en: "Effects of reactive carbonyl compounds on the structure and digestibility of whey protein", photo: "assets/img/people/zhaoqianyu.jpg" },
+    { no: "07", name: "林晓洁", name_en: "Xiaojie Lin", role: "硕士研究生", year: "2025", topic: "藻蓝蛋白抗炎肽的筛选与体外抗炎作用", topic_en: "Screening and in vitro anti-inflammatory activity of phycocyanin-derived peptides", photo: "assets/img/people/linxiaojie.jpg" },
+    { no: "08", name: "刘露", name_en: "Lu Liu", role: "硕士研究生", year: "2025", topic: "芳香物质经异位嗅觉受体缓解表皮细胞损伤的机制", topic_en: "How aroma compounds reduce epidermal cell damage through ectopic olfactory receptors", photo: "assets/img/people/liulu.jpg" },
+    { no: "09", name: "伍伟杰", name_en: "Weijie Wu", role: "硕士研究生", year: "2025", topic: "蛋白质结合位点预测与跨模态情绪的生理表征", topic_en: "Protein binding-site prediction and physiological markers of cross-modal emotion", photo: "assets/img/people/wuweijie.jpg" },
+    { no: "10", name: "谭丽娟", name_en: "Lijuan Tan", role: "硕士研究生", year: "2025", topic: "多模态感知与情绪的主客观评价", topic_en: "Multimodal perception and the subjective and objective evaluation of emotion", photo: "assets/img/people/tanlijuan.jpg" },
+    { no: "11", name: "连琛源", name_en: "Chenyuan Lian", role: "硕士研究生", year: "2026", topic: "食品体系中活性羰基化合物与蛋白质的相互作用", topic_en: "Interactions between reactive carbonyl compounds and proteins in food systems", photo: "assets/img/people/lianchenyuan.jpg" },
+    { no: "12", name: "贾若桐", name_en: "Ruotong Jia", role: "硕士研究生", year: "2026", topic: "藻蓝蛋白相关研究", topic_en: "Phycocyanin research", photo: "assets/img/people/jiaruotong.jpg" },
+    { no: "13", name: "崔月杨", name_en: "Yueyang Cui", role: "硕士研究生", year: "2026", topic: "食品感官评价与多模态生理测量", topic_en: "Food sensory evaluation and multimodal physiological measurement", photo: "assets/img/people/cuiyueyang.jpg" },
+    { no: "14", name: "曲凌屹", name_en: "Lingyi Qu", role: "硕士研究生", year: "2026", topic: "精油组分、气味感知与情绪反应的关系", topic_en: "Links between essential-oil composition, odour perception and emotional response", photo: "assets/img/people/qulingyi.jpg" },
+    { no: "15", name: "郑莹", name_en: "Ying Zheng", role: "硕士研究生", year: "2026", topic: "精油成分分析与细胞实验", topic_en: "Essential-oil composition analysis and cell experiments", photo: "assets/img/people/zhengying.jpg" }
   ],
   /* 往届学生：name、year（毕业年份，如 2023，显示为「2023 届毕业生」）、now（毕业去向）、photo（可选）
      毕业去向统一写法：「单位（没有单位时写城市） · 岗位或身份（方向）」，例如：
@@ -166,7 +166,10 @@ const LAB = {
     { no: "07", name: "袁玥", name_en: "Yue Yuan", degree: "", year: "2023", topic: "", now: "北京工商大学 · 在读博士（食品科学与工程）", now_en: "Beijing Technology and Business University · PhD candidate (food science and engineering)" },
     { no: "08", name: "吕雯雯", name_en: "Wenwen Lv", degree: "", year: "2019", topic: "", now: "成都大学 · 特聘副研究员（油脂与杂粮加工）", now_en: "Chengdu University · Distinguished Associate Research Fellow (oil and coarse-grain processing)" },
     { no: "09", name: "吴洪庆", name_en: "Hongqing Wu", degree: "", year: "2017", topic: "", now: "上海 · 日化原料开发管理", now_en: "Shanghai · Personal-care ingredient development management", photo: "assets/img/people/wuhongqing.jpg" },
-    { no: "10", name: "高志鹏", name_en: "Zhipeng Gao", degree: "", year: "2016", topic: "", now: "华中农业大学 · 博士（生物信息）", now_en: "Huazhong Agricultural University · PhD (bioinformatics)" }
+    { no: "10", name: "张凯奇", name_en: "Kaiqi Zhang", degree: "", year: "2017", topic: "", now: "洛阳职业技术学院 · 学工办主任（思政教育）", now_en: "Luoyang Polytechnic · Director, Student Affairs Office (ideological and political education)" },
+    { no: "11", name: "杨芳", name_en: "Fang Yang", degree: "", year: "2017", topic: "", now: "鞍钢集团攀钢集团钒钛钢铁研究院 · 副研究员（钛白生产工艺技术）", now_en: "Pangang Group Research Institute of Vanadium, Titanium and Steel (Ansteel Group) · Associate Research Fellow (titanium dioxide production technology)" },
+    { no: "12", name: "高志鹏", name_en: "Zhipeng Gao", degree: "", year: "2016", topic: "", now: "华中农业大学 · 博士（生物信息）", now_en: "Huazhong Agricultural University · PhD (bioinformatics)" },
+    { no: "13", name: "许梦月", name_en: "Mengyue Xu", degree: "", year: "2015", topic: "", now: "荷兰瓦赫宁根大学 · 博士", now_en: "Wageningen University & Research, the Netherlands · PhD" }
   ],
   photos: [],
   pi: { photo: "assets/img/wuhua.png", email: "wuhua@btbu.edu.cn", office: "北京市房山区 北京工商大学轻工大楼 A309", office_en: "Room A309, Light Industry Building, Liangxiang Campus, BTBU", homepage: "" },
